@@ -58,10 +58,10 @@ body {
   color: var(--ink);
   background:
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .7) 0 1.2px, rgba(255, 255, 255, 0) 1.7px) 0 0 / 26px 26px,
-    radial-gradient(940px 580px at 4% -10%, #e9f9ff 0%, rgba(233, 249, 255, 0) 62%),
-    radial-gradient(780px 540px at 102% 0%, #e4fbf2 0%, rgba(228, 251, 242, 0) 60%),
-    radial-gradient(860px 620px at 38% 110%, #f5fce6 0%, rgba(245, 252, 230, 0) 64%),
-    linear-gradient(180deg, #ffffff 0%, #f8fdff 44%, #f3fcf8 100%);
+    radial-gradient(940px 580px at 4% -10%, #dff4ff 0%, rgba(223, 244, 255, 0) 62%),
+    radial-gradient(780px 540px at 102% 0%, #d9f8ec 0%, rgba(217, 248, 236, 0) 60%),
+    radial-gradient(860px 620px at 38% 110%, #eef9d8 0%, rgba(238, 249, 216, 0) 64%),
+    linear-gradient(180deg, #ffffff 0%, #f4fcff 44%, #eefaf4 100%);
   background-color: #f8fdff;
   background-attachment: fixed;
   -webkit-tap-highlight-color: transparent;
@@ -135,11 +135,11 @@ button { touch-action: manipulation; }
   gap: 14px;
   padding: calc(12px + env(safe-area-inset-top, 0px)) clamp(14px, 3vw, 30px) 13px;
   background:
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .55) 0 1.2px, rgba(255, 255, 255, 0) 1.8px) 0 0 / 22px 22px,
-    linear-gradient(115deg, rgba(238, 250, 255, .95) 0%, rgba(228, 250, 242, .93) 56%, rgba(248, 253, 232, .93) 100%);
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .5) 0 1.2px, rgba(255, 255, 255, 0) 1.8px) 0 0 / 22px 22px,
+    linear-gradient(115deg, rgba(223, 244, 255, .97) 0%, rgba(210, 248, 236, .95) 55%, rgba(244, 251, 219, .95) 100%);
   color: var(--ink);
-  border-bottom: 1px solid rgba(160, 213, 231, .5);
-  box-shadow: 0 12px 26px -20px rgba(84, 128, 152, .6);
+  border-bottom: 1px solid rgba(150, 208, 226, .55);
+  box-shadow: 0 12px 26px -20px rgba(84, 128, 152, .6), inset 0 -3px 0 rgba(255, 255, 255, .55);
   -webkit-backdrop-filter: blur(14px) saturate(135%);
   backdrop-filter: blur(14px) saturate(135%);
 }
@@ -336,9 +336,32 @@ button { touch-action: manipulation; }
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
-  height: 6px;
+  height: 7px;
   background: var(--accent);
-  opacity: .85;
+}
+
+/* 도감 제목 앞 파스텔 몬스터볼 */
+.card-title .mini-ball {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  border-radius: 50%;
+  position: relative;
+  background: linear-gradient(180deg, #9adff7 0 45%, var(--slate) 45% 55%, #ffffff 55% 100%);
+  border: 2px solid var(--slate);
+  box-shadow: inset 0 -3px 0 rgba(74, 91, 103, .07), 0 3px 6px -4px rgba(84, 128, 152, .7);
+}
+.card-title .mini-ball::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36%;
+  height: 36%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--slate);
 }
 
 .card-head {
@@ -401,7 +424,7 @@ button { touch-action: manipulation; }
 
 /* ------------------------------ 히어로 ---------------------------------- */
 .hero {
-  --accent: linear-gradient(90deg, #bfe9fb 0%, #cdf3e3 42%, #eff8c9 72%, #ffecc9 100%);
+  --accent: linear-gradient(90deg, #a9e2f9 0%, #b7ecda 42%, #e3f3b4 72%, #ffe4b8 100%);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -510,12 +533,12 @@ button { touch-action: manipulation; }
 .reset-btn:active { transform: translateY(2px); box-shadow: var(--shadow-btn-active); }
 
 /* ------------------------------ 루틴 항목 -------------------------------- */
-.routine.morning { --accent: linear-gradient(90deg, #ffe6a6, #ffdcc4 48%, #dcf3c2); }
-.routine.evening { --accent: linear-gradient(90deg, #c9ecfb, #cdf3e3); }
-.routine.weekend { --accent: linear-gradient(90deg, #fbf0b6, #cdf3e3 55%, #c8e9fb); }
-.homework { --accent: linear-gradient(90deg, #fff0b4, #e8f7c9); }
-.supplies { --accent: linear-gradient(90deg, #c7ecff, #ddf5ff); }
-.dex { --accent: linear-gradient(90deg, #aee9d2, #9adfF4); }
+.routine.morning { --accent: linear-gradient(90deg, #ffdc93, #ffd0bd 48%, #cfe9a6); }
+.routine.evening { --accent: linear-gradient(90deg, #a9e2f9, #b7ecda); }
+.routine.weekend { --accent: linear-gradient(90deg, #fbe893, #b7ecda 55%, #a9e2f9); }
+.homework { --accent: linear-gradient(90deg, #ffe9a1, #ddf0b4); }
+.supplies { --accent: linear-gradient(90deg, #a9e2f9, #c8f0ff); }
+.dex { --accent: linear-gradient(90deg, #9fe6cb, #8ed7f2); }
 
 .items {
   display: flex;

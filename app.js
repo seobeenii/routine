@@ -902,7 +902,7 @@ function dexCard(t) {
   const got = state.collected.length;
   const total = state.dex.length;
   return `<section class="card dex">
-    ${cardHead(t.dexTitle, '🔴', `<span class="dex-count">${got} / ${total}</span>`)}
+    ${cardHead(t.dexTitle, '<span class="mini-ball"></span>', `<span class="dex-count">${got} / ${total}</span>`)}
     <p class="dex-hint">${esc(t.dexHint)}</p>
     <div class="dex-grid">${state.dex.map(dexCell).join('')}</div>
     <p class="dex-tap-hint">${esc(t.dexTapHint)}</p>
