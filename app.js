@@ -16,10 +16,10 @@ const ART = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/spri
 
 const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
-  '<circle cx="50" cy="50" r="45" fill="#ffffff" stroke="#1f2233" stroke-width="6"/>' +
-  '<path d="M5 50a45 45 0 0 1 90 0z" fill="#ee1515"/>' +
-  '<rect x="5" y="47" width="90" height="6" fill="#1f2233"/>' +
-  '<circle cx="50" cy="50" r="13" fill="#ffffff" stroke="#1f2233" stroke-width="6"/>' +
+  '<circle cx="50" cy="50" r="45" fill="#ffffff" stroke="#4a5b67" stroke-width="6"/>' +
+  '<path d="M5 50a45 45 0 0 1 90 0z" fill="#86d5ef"/>' +
+  '<rect x="5" y="47" width="90" height="6" fill="#4a5b67"/>' +
+  '<circle cx="50" cy="50" r="13" fill="#ffffff" stroke="#4a5b67" stroke-width="6"/>' +
   '</svg>'
 );
 
