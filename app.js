@@ -1,5 +1,5 @@
 /* ==========================================================================
-   포켓몬 루틴 대시보드 / Pokémon Routine Dashboard
+   원준이의 매일 루틴 / Wonjun's Daily Routine
    純 정적 HTML/CSS/JS — localStorage + IndexedDB
    ========================================================================== */
 'use strict';
@@ -45,7 +45,7 @@ const DEX_SEED = [
 /* ------------------------------ 다국어 ---------------------------------- */
 const UI = {
   ko: {
-    appTitle: '포켓몬 루틴 대시보드',
+    appTitle: '원준이의 매일 루틴',
     appSubtitle: '오늘도 도장을 모아 포켓몬을 만나요!',
     langLabel: '언어 선택',
     weekendMode: '주말 모드',
@@ -132,7 +132,7 @@ const UI = {
     backwards: '이전으로'
   },
   en: {
-    appTitle: 'Pokémon Routine Dashboard',
+    appTitle: "Wonjun's Daily Routine",
     appSubtitle: "Collect stamps and meet Pokémon today!",
     langLabel: 'Language',
     weekendMode: 'Weekend mode',
