@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="피카츄">
+  <g stroke="#7a5225" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M36 52 L12 8 Q9 2 17 6 L54 34 Z" fill="#ffd94a"/>
+    <path d="M84 52 L108 8 Q111 2 103 6 L66 34 Z" fill="#ffd94a"/>
+  </g>
+  <path d="M12 8 Q9 2 17 6 L27 13 L20 28 Z" fill="#4a3524"/>
+  <path d="M108 8 Q111 2 103 6 L93 13 L100 28 Z" fill="#4a3524"/>
+  <ellipse cx="60" cy="72" rx="39" ry="35" fill="#ffd94a" stroke="#7a5225" stroke-width="4.5"/>
+  <circle cx="32" cy="84" r="7.5" fill="#ff9a78"/>
+  <circle cx="88" cy="84" r="7.5" fill="#ff9a78"/>
+  <circle cx="46" cy="66" r="5.6" fill="#3a2a1c"/>
+  <circle cx="74" cy="66" r="5.6" fill="#3a2a1c"/>
+  <circle cx="48" cy="64" r="1.9" fill="#ffffff"/>
+  <circle cx="76" cy="64" r="1.9" fill="#ffffff"/>
+  <ellipse cx="60" cy="76" rx="2.6" ry="2" fill="#5a3f22"/>
+  <path d="M51 84 Q60 92 69 84" fill="none" stroke="#5a3f22" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

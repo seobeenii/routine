@@ -1,13 +1,14 @@
-# ⚡ 원준이의 매일 루틴 (포켓몬 루틴 대시보드)
+# ⚡ 원준이의 매일 루틴 (피카츄 크림 루틴 대시보드)
 
-아이와 함께 쓰는 **포켓몬 테마 루틴 대시보드**입니다. 루틴·숙제를 하나 완료할 때마다 도장이 찍히고, 그 도장으로 포켓몬 도감을 한 마리씩 채웁니다. 순수 HTML/CSS/JS 정적 사이트라서 GitHub Pages에 폴더째 올리면 바로 동작합니다.
+아이와 함께 쓰는 **피카츄 크림 & 파스텔 테마 루틴 대시보드**입니다. 루틴·숙제를 하나 완료할 때마다 도장이 찍히고, 그 도장으로 포켓몬 도감을 한 마리씩 채웁니다. 순수 HTML/CSS/JS 정적 사이트라서 GitHub Pages에 폴더째 올리면 바로 동작합니다.
 
 ## 폴더 구성
 
 ```
 routine-dashboard/
 ├─ index.html   # 화면 뼈대
-├─ styles.css   # 포켓몬 테마 디자인 (태블릿/모바일 반응형)
+├─ styles.css   # ⚡ 피카츄 크림 & 파스텔 테마 디자인 (태블릿/모바일 반응형)
+├─ pika.svg     # 피카츄 얼굴 아이콘 (헤더·도감 제목·파비콘)
 ├─ app.js       # 상태·저장·도감·음성·설정 로직
 └─ README.md
 ```
@@ -24,7 +25,7 @@ python3 -m http.server 8000
 
 ## GitHub Pages 배포
 
-1. 이 폴더의 파일 3개(`index.html`, `styles.css`, `app.js`)를 저장소에 올립니다.
+1. 이 폴더의 파일 4개(`index.html`, `styles.css`, `app.js`, `pika.svg`)를 저장소에 올립니다.
 2. 저장소 **Settings → Pages → Build and deployment**에서 `Deploy from a branch` → `main` / `/ (root)`를 선택합니다.
 3. 잠시 뒤 `https://<아이디>.github.io/<저장소>/` 에서 열립니다. (하위 경로에서도 동작하도록 모든 경로를 상대 경로로 작성했습니다.)
 
