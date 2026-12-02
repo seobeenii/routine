@@ -17,13 +17,28 @@
   <h1>원준이의 매일 루틴 — 모바일 뷰포트 확인용 임시 페이지</h1>
   <div class="row">
     <figure>
-      <div class="phone"><iframe src="./?qa=390" width="390" height="844" title="390px"></iframe></div>
+      <div class="phone"><iframe src="./?qa=390&r=2" width="390" height="844" title="390px"></iframe></div>
       <figcaption>iPhone 390 × 844</figcaption>
     </figure>
     <figure>
-      <div class="phone"><iframe src="./?qa=360" width="360" height="800" title="360px"></iframe></div>
+      <div class="phone"><iframe src="./?qa=360&r=2" width="360" height="800" title="360px"></iframe></div>
       <figcaption>Android 360 × 800</figcaption>
     </figure>
   </div>
+  <p id="metrics" style="font-size:12px;color:#4a5b67"></p>
+  <script>
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var out = [];
+        document.querySelectorAll('iframe').forEach(function (f) {
+          try {
+            var d = f.contentDocument.documentElement;
+            out.push(f.title + ' → scrollW ' + d.scrollWidth + ' / clientW ' + d.clientWidth + ', scrollH ' + d.scrollHeight);
+          } catch (e) { out.push(f.title + ' → 읽기 실패'); }
+        });
+        document.getElementById('metrics').textContent = out.join('   |   ');
+      }, 1200);
+    });
+  </script>
 </body>
 </html>

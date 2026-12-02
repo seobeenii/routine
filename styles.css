@@ -1414,10 +1414,11 @@ body.modal-open .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); 
 @media (max-width: 760px) {
   .topbar { gap: 10px; padding-left: 14px; padding-right: 14px; }
   .brand-sub { display: none; }
-  .controls { width: 100%; margin-left: 0; justify-content: space-between; gap: 8px; }
-  .lang-switch button { padding: 0 12px; font-size: .9rem; }
-  .weekend-btn { padding: 0 12px; font-size: .9rem; gap: 6px; }
-  .icon-btn { padding: 0 14px; }
+  .controls { width: 100%; margin-left: 0; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
+  .lang-switch { flex: 0 0 auto; }
+  .lang-switch button { padding: 0 10px; font-size: .88rem; min-height: 38px; }
+  .weekend-btn { padding: 0 11px; font-size: .88rem; gap: 6px; flex: 0 0 auto; }
+  .icon-btn { padding: 0 12px; flex: 0 0 auto; }
   .icon-btn .icon-label { display: none; }
   .layout { padding: 14px 12px 44px; gap: 14px; }
   .card { padding: 20px 14px 18px; border-radius: 24px; }
