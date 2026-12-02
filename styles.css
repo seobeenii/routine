@@ -719,8 +719,9 @@ button { touch-action: manipulation; }
   gap: 6px;
   overflow-x: auto;
   padding: 4px 2px 8px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
+.day-tabs::-webkit-scrollbar { display: none; }
 .day-tab {
   position: relative;
   flex: 0 0 auto;
