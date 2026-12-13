@@ -576,7 +576,7 @@ var KEY='wonjun_routine_v2_state';
 var WKEY='wonjun_routine_v2_weather';
 var MIGRATED=false;
 var VERSION=2;
-var APPVER='2.0.0';
+var APPVER='2.1.0';
 
 /* ---------- 기본 정의 (아침·저녁만) ---------- */
 var KINDS=['morning','evening','wm','we'];
@@ -607,8 +607,10 @@ var PREP_DEF={
   fri:['주말 안내장 확인']
 };
 
-/* 포켓몬 도감 20마리 — 공식 아트워크는 PokeAPI CDN에서 불러오고, 실패하면 이모지로 보여 줘요.
-   (저장소에 이미지를 넣지 않습니다) */
+
+/* 포켓몬 도감 100마리 — 공식 아트워크는 PokeAPI CDN에서 불러오고, 실패하면 이모지로 보여 줘요.
+   하루에 딱 1마리씩, 오늘 별을 목표만큼 모으면 순서대로 한 마리가 찾아와요.
+   (앞 20마리는 처음 순서 그대로, 나머지는 원준이 영어 앱의 100마리 목록에서 채웠어요) */
 var POKES=[
   {id:1,n:'이상해씨',e:'🌱',ty:'풀·독'},{id:4,n:'파이리',e:'🔥',ty:'불꽃'},
   {id:7,n:'꼬부기',e:'💧',ty:'물'},{id:25,n:'피카츄',e:'⚡',ty:'전기'},
@@ -619,9 +621,52 @@ var POKES=[
   {id:3,n:'이상해꽃',e:'🌺',ty:'풀·독'},{id:6,n:'리자몽',e:'🐉',ty:'불꽃·비행'},
   {id:9,n:'거북왕',e:'🐢',ty:'물'},{id:149,n:'망나뇽',e:'🐲',ty:'드래곤·비행'},
   {id:196,n:'에브이',e:'🌞',ty:'에스퍼'},{id:448,n:'루카리오',e:'🐺',ty:'격투·강철'},
-  {id:150,n:'뮤츠',e:'🧠',ty:'에스퍼'},{id:151,n:'뮤',e:'✨',ty:'에스퍼'}
+  {id:150,n:'뮤츠',e:'🧠',ty:'에스퍼'},{id:151,n:'뮤',e:'✨',ty:'에스퍼'},
+  {id:172,n:'피츄',e:'⚡',ty:'전기'},{id:700,n:'님피아',e:'🎀',ty:'페어리'},
+  {id:393,n:'팽도리',e:'🐧',ty:'물'},{id:132,n:'메타몽',e:'🫠',ty:'노말'},
+  {id:94,n:'팬텀',e:'👻',ty:'고스트·독'},{id:152,n:'치코리타',e:'🌿',ty:'풀'},
+  {id:155,n:'브케인',e:'🔥',ty:'불꽃'},{id:183,n:'마릴',e:'💧',ty:'물·페어리'},
+  {id:417,n:'파치리스',e:'⚡',ty:'전기'},{id:427,n:'이어롤',e:'🐰',ty:'노말'},
+  {id:702,n:'데덴네',e:'⚡',ty:'전기·페어리'},{id:79,n:'야돈',e:'🦛',ty:'물·에스퍼'},
+  {id:37,n:'식스테일',e:'🦊',ty:'불꽃'},{id:58,n:'가디',e:'🐕',ty:'불꽃'},
+  {id:131,n:'라프라스',e:'🐢',ty:'물·얼음'},{id:147,n:'미뇽',e:'🐍',ty:'드래곤'},
+  {id:35,n:'삐삐',e:'🌙',ty:'페어리'},{id:197,n:'블래키',e:'🌙',ty:'악'},
+  {id:471,n:'글레이시아',e:'❄️',ty:'얼음'},{id:470,n:'리피아',e:'🍃',ty:'풀'},
+  {id:134,n:'샤미드',e:'🌊',ty:'물'},{id:135,n:'쥬피썬더',e:'⚡',ty:'전기'},
+  {id:136,n:'부스터',e:'🔥',ty:'불꽃'},{id:778,n:'따라큐',e:'🎭',ty:'고스트·페어리'},
+  {id:722,n:'나몰빼미',e:'🦉',ty:'풀·비행'},{id:725,n:'냐오불',e:'🐱',ty:'불꽃'},
+  {id:728,n:'누리공',e:'🦭',ty:'물'},{id:813,n:'염버니',e:'🐇',ty:'불꽃'},
+  {id:816,n:'울머기',e:'🦎',ty:'물'},{id:810,n:'흥나숭',e:'🐵',ty:'풀'},
+  {id:909,n:'뜨아거',e:'🐊',ty:'불꽃'},{id:906,n:'나오하',e:'🐈',ty:'풀'},
+  {id:912,n:'꾸왁스',e:'🦆',ty:'물'},{id:921,n:'빠모',e:'🐭',ty:'전기'},
+  {id:26,n:'라이츄',e:'⚡',ty:'전기'},{id:40,n:'푸크린',e:'🎈',ty:'노말·페어리'},
+  {id:113,n:'럭키',e:'🥚',ty:'노말'},{id:311,n:'플러시',e:'🔌',ty:'전기'},
+  {id:385,n:'지라치',e:'🌟',ty:'강철·에스퍼'},{id:494,n:'비크티니',e:'🎁',ty:'에스퍼·불꽃'},
+  {id:490,n:'마나피',e:'💠',ty:'물'},{id:547,n:'엘풍',e:'🌬️',ty:'풀·페어리'},
+  {id:656,n:'개구마르',e:'🐸',ty:'물'},{id:249,n:'루기아',e:'🕊️',ty:'에스퍼·비행'},
+  {id:250,n:'칠색조',e:'🌈',ty:'불꽃·비행'},{id:251,n:'세레비',e:'🍀',ty:'에스퍼·풀'},
+  {id:382,n:'가이오가',e:'🐋',ty:'물'},{id:383,n:'그란돈',e:'🦖',ty:'땅'},
+  {id:384,n:'레쿠쟈',e:'🐉',ty:'드래곤·비행'},{id:445,n:'한카리아스',e:'🦈',ty:'드래곤·땅'},
+  {id:447,n:'리오르',e:'🐺',ty:'격투'},{id:658,n:'개굴닌자',e:'🥷',ty:'물·악'},
+  {id:212,n:'핫삼',e:'🦀',ty:'벌레·강철'},{id:130,n:'갸라도스',e:'🐟',ty:'물·비행'},
+  {id:59,n:'윈디',e:'🐕',ty:'불꽃'},{id:38,n:'나인테일',e:'🦊',ty:'불꽃'},
+  {id:123,n:'스라크',e:'🦗',ty:'벌레·비행'},{id:144,n:'프리져',e:'🧊',ty:'얼음·비행'},
+  {id:145,n:'썬더',e:'⚡',ty:'전기·비행'},{id:146,n:'파이어',e:'🔥',ty:'불꽃·비행'},
+  {id:248,n:'마기라스',e:'🦖',ty:'바위·악'},{id:245,n:'스이쿤',e:'💧',ty:'물'},
+  {id:258,n:'물짱이',e:'🐟',ty:'물'},{id:255,n:'아차모',e:'🐥',ty:'불꽃'},
+  {id:252,n:'나무지기',e:'🦎',ty:'풀'},{id:282,n:'가디안',e:'💃',ty:'에스퍼·페어리'},
+  {id:373,n:'보만다',e:'🐉',ty:'드래곤·비행'},{id:479,n:'로토무',e:'🔌',ty:'전기·고스트'},
+  {id:487,n:'기라티나',e:'🐲',ty:'고스트·드래곤'},{id:491,n:'다크라이',e:'🌑',ty:'악'},
+  {id:501,n:'수댕이',e:'🦦',ty:'물'},{id:570,n:'조로아',e:'🦊',ty:'악'},
+  {id:613,n:'코고미',e:'🐻',ty:'얼음'},{id:643,n:'레시라무',e:'🔥',ty:'드래곤'},
+  {id:644,n:'제크로무',e:'⚡',ty:'드래곤'},{id:653,n:'푸호꼬',e:'🦊',ty:'불꽃'},
+  {id:744,n:'암멍이',e:'🐶',ty:'바위'},{id:792,n:'루나아라',e:'🦇',ty:'에스퍼·고스트'},
+  {id:926,n:'쫀도기',e:'🐶',ty:'페어리'},{id:1008,n:'미라이돈',e:'🏍️',ty:'전기·드래곤'}
 ];
-var PER_CHAR=5;
+
+/* 하루 1마리 규칙 — 하루 루틴 전체의 70%(최소 5개)만큼 별을 모으면 오늘의 포켓몬 1마리 */
+var DEX_MIN_STARS=5;
+var DEX_RATIO=.7;
 
 var PRAISES=[
   '오늘도 스스로 해내는 모습이 정말 멋져요!',
@@ -728,7 +773,7 @@ function defaultState(){
     settings:{kidName:'원준이',rewardName:'3,000원 적립',rewardAmount:3000,rewardGoal:20,region:'수원',sound:true,
       startTime:'07:00',departTime:'08:00',eveningTime:'20:00',onboarded:true,prep:sanitizePrep(null)},
     daily:{date:dateKey(),checks:{},praised:{}},
-    history:{},rewards:{base:0,bank:0,ledger:[]},dex:{seen:0},
+    history:{},rewards:{base:0,bank:0,ledger:[]},dex:{seen:0,lastUnlockDate:''},
     ui:{tab:'',weekend:null}
   };
   KINDS.forEach(function(k){ s.settings[k]=defaultItems(k); });
@@ -777,6 +822,7 @@ function loadState(){
   }).filter(function(x){ return x.amt>0; }):[];
   var dx=(raw.dex&&typeof raw.dex==='object')?raw.dex:{};
   d.dex.seen=Math.max(0,Math.min(POKES.length,parseInt(dx.seen,10)||0));
+  d.dex.lastUnlockDate=/^\d{4}-\d{2}-\d{2}$/.test(String(dx.lastUnlockDate||''))?String(dx.lastUnlockDate):'';
   var dy=(raw.daily&&typeof raw.daily==='object')?raw.daily:null;
   if(dy&&dy.date===dateKey()){
     d.daily.checks=cleanChecks(dy.checks,d.settings);
@@ -816,9 +862,45 @@ function totalStamps(){
   }
   return t;
 }
-function unlockedCount(){
-  var calc=Math.min(POKES.length,Math.floor(totalStamps()/PER_CHAR));
-  return Math.min(POKES.length,Math.max(calc,state.dex.seen||0));
+function dexSeen(){ return Math.max(0,Math.min(POKES.length,parseInt(state.dex.seen,10)||0)); }
+function unlockedCount(){ return dexSeen(); }
+/* 오늘 하루 루틴 전체 항목 수 (평일 6+8=14, 주말 5+7=12) */
+function dexDayTotal(){
+  var ks=kindsNow(),t=0;
+  for(var i=0;i<ks.length;i++) t+=itemsOf(ks[i]).length;
+  return t;
+}
+/* 오늘의 포켓몬 목표 — 하루 루틴의 70%, 최소 5개. 평일 14개면 별 10개, 주말 12개면 9개 */
+function dexDayGoal(){
+  var total=dexDayTotal();
+  if(total<=0) return DEX_MIN_STARS;
+  var byRatio=Math.ceil(total*DEX_RATIO);
+  return Math.max(1,Math.min(total,Math.max(DEX_MIN_STARS,byRatio)));
+}
+function dexMetToday(){ return todayCount()>=dexDayGoal(); }
+function dexUnlockedToday(){ return state.dex.lastUnlockDate===dateKey(); }
+/* 하루에 딱 1마리 — 오늘 목표만큼 별을 모으면 한 마리만 열려요.
+   이미 오늘 한 마리를 만났거나, 체크를 풀었다 다시 눌러도 도감은 줄지 않고 더 열리지도 않아요. */
+function syncDex(){
+  var before=dexSeen(),out={before:before,after:before,unlocked:false};
+  if(state.dex.lastUnlockDate&&!/^\d{4}-\d{2}-\d{2}$/.test(String(state.dex.lastUnlockDate))) state.dex.lastUnlockDate='';
+  if(state.dex.seen!==before) state.dex.seen=before;
+  if(before>=POKES.length||dexUnlockedToday()||!dexMetToday()) return out;
+  state.dex.seen=before+1;
+  state.dex.lastUnlockDate=dateKey();
+  out.after=before+1; out.unlocked=true;
+  return out;
+}
+/* 도감 카드·시트에 쓰는 오늘의 안내 문구 */
+function dexNoteHTML(){
+  var un=dexSeen();
+  if(un>=POKES.length) return '도감 <b>100마리</b>를 모두 채웠어요! 🎉';
+  if(dexUnlockedToday()){
+    var got=POKES[un-1];
+    return '오늘의 포켓몬 <b>'+(got?esc(got.n):'')+'</b>을 만났어요! 내일 새로운 포켓몬을 만나요 ✨';
+  }
+  var goal=dexDayGoal(),today=todayCount(),left=Math.max(0,goal-today),nxt=POKES[un];
+  return '오늘 별 <b>'+left+'개</b> 더 모으면 새 포켓몬 <b>'+(nxt?esc(nxt.n):'')+'</b>을 만나요<br>오늘 목표는 별 '+goal+'개 (지금 '+today+'개)';
 }
 function isComplete(kind){ var items=itemsOf(kind); return items.length>0&&countOf(kind)===items.length; }
 function isWeekend(){
@@ -1097,8 +1179,7 @@ function dexMiniSlot(i,un){
     '</div>';
 }
 function dexCardHTML(){
-  var un=unlockedCount(),total=totalStamps(),nxt=un<POKES.length?POKES[un]:null;
-  var left=nxt?PER_CHAR-(total%PER_CHAR):0;
+  var un=unlockedCount();
   var slots='';
   for(var i=0;i<10&&i<POKES.length;i++) slots+=dexMiniSlot(i,un);
   var pct=Math.round(un/POKES.length*100);
@@ -1106,7 +1187,7 @@ function dexCardHTML(){
     '<div class="dex-body">'+
       '<div class="dex-mini">'+slots+'</div>'+
       '<div class="dex-bar-wrap"><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
-      '<p class="note">'+(un>=POKES.length?'도감을 모두 채웠어요! 🎉':'별 <b>'+left+'개</b> 더 모으면 <b>'+(nxt?esc(nxt.n):'')+'</b>를 만나요')+'</p>'+
+      '<p class="note">'+dexNoteHTML()+'</p>'+
       '<button class="link-btn" data-act="dex">도감 전체 보기 →</button>'+
     '</div></div>';
 }
@@ -1211,8 +1292,8 @@ function renderPanel(){
   updateClock();
   refreshWeather(false);
 }
-function renderAll(){ renderHeader(); renderTabs(); renderPanel(); }
-function refreshMain(){ renderHeader(); renderTabs(); renderPanel(); }
+function renderAll(){ if(syncDex().unlocked) save(); renderHeader(); renderTabs(); renderPanel(); }
+function refreshMain(){ if(syncDex().unlocked) save(); renderHeader(); renderTabs(); renderPanel(); }
 
 function renderNext(){
   var el=document.querySelector('.next-card');
@@ -1288,11 +1369,8 @@ function toggleItem(btn){
   var wasOn=!!state.daily.checks[key];
   if(wasOn) delete state.daily.checks[key];
   else state.daily.checks[key]=1;
-  var beforeUn=unlockedCount();
-  if(!wasOn){
-    var calc=Math.min(POKES.length,Math.floor(totalStamps()/PER_CHAR));
-    if(calc>(state.dex.seen||0)) state.dex.seen=calc;
-  }
+  var beforeUn=dexSeen();
+  if(!wasOn) syncDex();
   save();
   btn.classList.toggle('done',!wasOn);
   btn.setAttribute('aria-pressed',String(!wasOn));
@@ -1302,17 +1380,15 @@ function toggleItem(btn){
   }
   updateNumbers();
   if(!wasOn){
-    if(isComplete(kind)) celebrate(kind);
-    else{
-      var afterUn=unlockedCount();
-      if(afterUn>beforeUn){
-        var c=POKES[afterUn-1];
-        confetti(40);
-        toast('새 포켓몬 '+c.e+' '+c.n+'를 도감에 등록했어요!');
-        var nm2=state.settings.kidName;
-        speak(c.n+'를 만났어요! 축하해요'+(nm2==='우리아이'?'':', '+nm2+'야')+'!');
-      }
+    var afterUn=unlockedCount();
+    if(afterUn>beforeUn){
+      var c=POKES[afterUn-1];
+      confetti(50);
+      toast('오늘의 포켓몬 '+c.e+' '+c.n+'를 도감에 등록했어요!');
+      var nm2=state.settings.kidName;
+      speak(c.n+'를 만났어요! 축하해요'+(nm2==='우리아이'?'':', '+nm2+'야')+'! 내일 또 만나요.');
     }
+    else if(isComplete(kind)) celebrate(kind);
   }
 }
 
@@ -1361,7 +1437,7 @@ function openNameEditor(){
 function openWelcome(){
   openSheet('<div style="text-align:center;padding:4px 2px 0"><div style="display:grid;place-items:center;margin-bottom:2px">'+ballSVG(52)+'</div>'+
     '<h2 style="font-size:1.28rem;margin-top:8px;font-weight:900">포켓몬 루틴 대시보드</h2>'+
-    '<p class="sheet-desc" style="margin-top:8px">아침·저녁 루틴을 하나씩 체크하면 몬스터볼이 열리고 별이 쌓여요.<br>별을 모으면 포켓몬 도감이 채워져요.</p></div>'+
+    '<p class="sheet-desc" style="margin-top:8px">아침·저녁 루틴을 하나씩 체크하면 몬스터볼이 열리고 별이 쌓여요.<br>오늘 별을 충분히 모으면 하루에 한 마리씩 포켓몬이 찾아와요(도감 100마리).</p></div>'+
     '<input id="welcomeName" class="input" maxlength="12" placeholder="우리아이 (그대로 써도 좋아요)">'+
     '<div class="sheet-actions" style="justify-content:center"><button class="btn ghost" id="welcomeSkip">그냥 시작</button><button class="btn primary" id="welcomeOk">시작하기</button></div>'+
     '<p class="hint" style="text-align:center">체크·별·이름은 <b>이 기기에만</b> 저장돼요.<br>링크를 받은 친구마다 각자 따로 저장됩니다.<br>위쪽 <b>⚙️ 설정·수정</b>에서 우리 아이에 맞게 바꿔 쓰세요.</p>',{focus:true,locked:true});
@@ -1379,7 +1455,7 @@ function openWelcome(){
 
 /* ---------- 포켓몬 도감 ---------- */
 function openDex(){
-  var un=unlockedCount(),total=totalStamps(),left=PER_CHAR-(total%PER_CHAR);
+  var un=unlockedCount(),goal=dexDayGoal(),dayTotal=dexDayTotal();
   var grid=POKES.map(function(c,i){
     var on=i<un;
     return '<div class="dex-cell '+(on?'on':'locked')+(i===un-1?' just':'')+'">'+
@@ -1389,10 +1465,12 @@ function openDex(){
       '<div class="nm">'+(on?esc(c.n):'???')+'</div>'+
       '<div class="ty">'+(on?esc(c.ty):'미발견')+'</div></div>';
   }).join('');
-  var tail=un>=POKES.length?'도감을 모두 채웠어요! 정말 대단해요 🎉':'다음 포켓몬까지 별 <b>'+left+'개</b> 남았어요.';
+  var tail='오늘 별 <b>'+Math.max(0,goal-todayCount())+'개</b>가 더 쌓이면 '+(un<POKES.length?('<b>'+esc(POKES[un].n)+'</b>을'):'새 포켓몬을')+' 만나요.';
+  if(dexUnlockedToday()) tail='오늘의 포켓몬을 만났으니 내일까지는 새 포켓몬이 오지 않아요. 내일 또 만나요 ✨';
+  if(un>=POKES.length) tail='도감 100마리를 모두 채웠어요! 정말 대단해요 🎉';
   openSheet('<div class="dex dex-modal">'+deckTopHTML(un,POKES.length,true)+
     '<div class="dex-body">'+
-    '<p class="sheet-desc">별 <b>'+PER_CHAR+'개</b>마다 새로운 포켓몬이 도감에 등록돼요. 지금까지 <b>'+total+'개</b>의 별로 <b>'+un+'마리</b>를 만났어요.</p>'+
+    '<p class="sheet-desc">하루에 <b>1마리</b>씩 새 포켓몬이 찾아와요. 오늘 루틴 <b>'+dayTotal+'개</b> 중 별 <b>'+goal+'개</b>(70%)를 모으면 오늘의 포켓몬이 도감에 등록돼요. 지금까지 <b>'+un+'마리</b>를 만났어요.</p>'+
     '<div class="dex-grid">'+grid+'</div>'+
     '<p class="hint dex-modal-note">'+tail+'<br>그림은 PokeAPI 공식 아트워크를 불러와요(인터넷이 없으면 이모지로 보여요).</p>'+
     '</div></div>',{wide:true,bare:true});
@@ -1685,7 +1763,7 @@ function bindSettings(kind){
   q('resetData').addEventListener('click',function(){
     askConfirm('기록을 모두 지울까요?','별·도장·도감·보상·적립금 기록이 모두 사라져요. 이름과 루틴 설정은 그대로 남아요.','지우기',function(){
       state.daily={date:dateKey(),checks:{},praised:{}};
-      state.history={}; state.rewards={base:0,bank:0,ledger:[]}; state.dex={seen:0};
+      state.history={}; state.rewards={base:0,bank:0,ledger:[]}; state.dex={seen:0,lastUnlockDate:''};
       save(); closeSheet(); refreshMain(); toast('기록을 지웠어요');
     });
   });
@@ -1848,7 +1926,9 @@ function init(){
   }
   if(!state.settings.onboarded) setTimeout(openWelcome,350);
 }
-window.__kids={state:function(){return state;},key:KEY,version:APPVER,appVersion:APPVER,total:totalStamps,unlocked:unlockedCount};
+window.__kids={state:function(){return state;},key:KEY,version:APPVER,appVersion:APPVER,total:totalStamps,unlocked:unlockedCount,
+  dex:function(){return {seen:dexSeen(),lastUnlockDate:state.dex.lastUnlockDate,goal:dexDayGoal(),dayTotal:dexDayTotal(),today:todayCount(),unlockedToday:dexUnlockedToday()};},
+  syncDex:syncDex};
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
 else init();
 })();
