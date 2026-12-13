@@ -1,0 +1,15 @@
+{
+  "name": "원준이의 매일 루틴",
+  "short_name": "원준이 루틴",
+  "description": "원준이의 아침·저녁 루틴 체크 대시보드. 몬스터볼 체크와 포켓몬 도감, 몬스터볼 벽시계, 별 20개마다 3,000원 적립.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff5f4",
+  "theme_color": "#fff5f4",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
