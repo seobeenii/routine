@@ -708,6 +708,12 @@ function pad3(n){return ('00'+n).slice(-3);}
 function won(n){ return String(Math.max(0,parseInt(n,10)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
 function dateKey(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+/* 받침에 맞춰 조사를 골라요: josa('피카츄','을','를') → '를' */
+function josa(word,withB,withoutB){
+  var s=String(word==null?'':word),c=s.charCodeAt(s.length-1);
+  if(isNaN(c)||c<0xac00||c>0xd7a3) return withB;
+  return ((c-0xac00)%28===0)?withoutB:withB;
+}
 function validTime(t){return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(t||''));}
 function cleanName(v){v=String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,12);return v||'우리아이';}
 function defaultItems(kind){
@@ -900,7 +906,8 @@ function dexNoteHTML(){
     return '오늘의 포켓몬 <b>'+(got?esc(got.n):'')+'</b>을 만났어요! 내일 새로운 포켓몬을 만나요 ✨';
   }
   var goal=dexDayGoal(),today=todayCount(),left=Math.max(0,goal-today),nxt=POKES[un];
-  return '오늘 별 <b>'+left+'개</b> 더 모으면 새 포켓몬 <b>'+(nxt?esc(nxt.n):'')+'</b>을 만나요<br>오늘 목표는 별 '+goal+'개 (지금 '+today+'개)';
+  var nm=nxt?nxt.n:'새 포켓몬';
+  return '오늘 별 <b>'+left+'개</b> 더 모으면 새 포켓몬 <b>'+esc(nm)+'</b>'+josa(nm,'을','를')+' 만나요<br>오늘 목표는 별 '+goal+'개 (지금 '+today+'개)';
 }
 function isComplete(kind){ var items=itemsOf(kind); return items.length>0&&countOf(kind)===items.length; }
 function isWeekend(){
@@ -1384,9 +1391,9 @@ function toggleItem(btn){
     if(afterUn>beforeUn){
       var c=POKES[afterUn-1];
       confetti(50);
-      toast('오늘의 포켓몬 '+c.e+' '+c.n+'를 도감에 등록했어요!');
+      toast('오늘의 포켓몬 '+c.e+' '+c.n+josa(c.n,'을','를')+' 도감에 등록했어요!');
       var nm2=state.settings.kidName;
-      speak(c.n+'를 만났어요! 축하해요'+(nm2==='우리아이'?'':', '+nm2+'야')+'! 내일 또 만나요.');
+      speak(c.n+josa(c.n,'을','를')+' 만났어요! 축하해요'+(nm2==='우리아이'?'':', '+nm2+'야')+'! 내일 또 만나요.');
     }
     else if(isComplete(kind)) celebrate(kind);
   }
@@ -1465,7 +1472,7 @@ function openDex(){
       '<div class="nm">'+(on?esc(c.n):'???')+'</div>'+
       '<div class="ty">'+(on?esc(c.ty):'미발견')+'</div></div>';
   }).join('');
-  var tail='오늘 별 <b>'+Math.max(0,goal-todayCount())+'개</b>가 더 쌓이면 '+(un<POKES.length?('<b>'+esc(POKES[un].n)+'</b>을'):'새 포켓몬을')+' 만나요.';
+  var tail='오늘 별 <b>'+Math.max(0,goal-todayCount())+'개</b>가 더 쌓이면 '+(un<POKES.length?('<b>'+esc(POKES[un].n)+'</b>'+josa(POKES[un].n,'을','를')):'새 포켓몬을')+' 만나요.';
   if(dexUnlockedToday()) tail='오늘의 포켓몬을 만났으니 내일까지는 새 포켓몬이 오지 않아요. 내일 또 만나요 ✨';
   if(un>=POKES.length) tail='도감 100마리를 모두 채웠어요! 정말 대단해요 🎉';
   openSheet('<div class="dex dex-modal">'+deckTopHTML(un,POKES.length,true)+
