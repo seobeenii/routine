@@ -903,7 +903,7 @@ function dexNoteHTML(){
   if(un>=POKES.length) return '도감 <b>100마리</b>를 모두 채웠어요! 🎉';
   if(dexUnlockedToday()){
     var got=POKES[un-1];
-    return '오늘의 포켓몬 <b>'+(got?esc(got.n):'')+'</b>을 만났어요! 내일 새로운 포켓몬을 만나요 ✨';
+    return '오늘의 포켓몬 <b>'+(got?esc(got.n):'')+'</b>'+(got?josa(got.n,'을','를'):'')+' 만났어요! 내일 새로운 포켓몬을 만나요 ✨';
   }
   var goal=dexDayGoal(),today=todayCount(),left=Math.max(0,goal-today),nxt=POKES[un];
   var nm=nxt?nxt.n:'새 포켓몬';
