@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>routine preview harness (temporary)</title>
+<style>html,body{margin:0;background:#dbe4f0}#fr{border:0;display:block;background:#fff}</style>
+</head>
+<body>
+<iframe id="fr" src="./index.html" width="390" height="844" title="preview"></iframe>
+<script>
+var q=new URLSearchParams(location.search);
+var w=Math.max(240,parseInt(q.get('w')||'390',10)),h=Math.max(360,parseInt(q.get('h')||'844',10));
+var fr=document.getElementById('fr');
+fr.width=w; fr.height=h; fr.style.width=w+'px'; fr.style.height=h+'px';
+fr.addEventListener('load',function(){
+  setTimeout(function(){
+    try{ var d=fr.contentDocument, win=fr.contentWindow;
+      if(q.get('tab')){ var t=d.querySelector('.tab[data-tab="'+q.get('tab')+'"]'); if(t) t.click(); }
+      if(q.get('act')==='dex'){ var b=d.querySelector('[data-act="dex"]'); if(b) b.click(); }
+      if(q.get('act')==='settings'){ var s=d.getElementById('btnSettings'); if(s) s.click(); }
+    }catch(e){}
+    setTimeout(function(){
+      try{
+        var d=fr.contentDocument;
+        if(q.get('act')==='dex'){
+          var x=d.querySelector('.dex-modal .x'); // keep open
+          var g=d.querySelector('.dex-grid'); if(g && q.get('gridy')) g.scrollIntoView();
+        }
+        if(q.get('y')) fr.contentWindow.scrollTo(0,parseInt(q.get('y'),10));
+      }catch(e){}
+    },450);
+  },350);
+});
+</script>
+</body>
+</html>
