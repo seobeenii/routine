@@ -21,8 +21,9 @@ fr.addEventListener('load',function(){
       var raw=win.localStorage.getItem('wonjun_routine_v2_state');
       if(raw){
         var st=JSON.parse(raw); st.dex=st.dex||{};
-        st.dex.seen=parseInt(q.get('unlock'),10)||0;
-        st.dex.lastUnlockDate='2026-12-22';
+        var uv=parseInt(q.get('unlock'),10)||0;
+        st.dex.seen=uv;
+        st.dex.lastUnlockDate=uv>0?'2026-12-22':'';
         win.localStorage.setItem('wonjun_routine_v2_state',JSON.stringify(st));
       }
       didUnlock=true; win.location.reload(); return;
