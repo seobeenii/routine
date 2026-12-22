@@ -559,9 +559,101 @@ textarea.input{min-height:60px;resize:vertical;line-height:1.55;font-size:.9rem;
 .code-area{min-height:86px;font-size:.76rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
 .vid-note{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;color:#1a7f47;background:#eafaf0;border:1px solid #b7ebc9;border-radius:12px;padding:8px 10px;margin-top:9px;word-break:keep-all}
 @media (max-width:560px){ .video-grid{grid-template-columns:1fr} }
+
+/* ===== v2.2.1 넘버블럭스 메인 디자인 ===== */
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(760px 540px at 102% -8%, #ffe2de 0%, rgba(255,226,222,0) 60%),
+    radial-gradient(700px 520px at -8% 106%, #d9eaff 0%, rgba(217,234,255,0) 60%),
+    radial-gradient(rgba(29,36,51,.05) 1.4px, rgba(0,0,0,0) 1.9px);
+  background-size:auto,auto,26px 26px;
+  background-repeat:no-repeat,no-repeat,repeat;
+}
+.app{position:relative;z-index:1}
+.bg-deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-deco .bd{position:absolute;height:var(--bh,100px);aspect-ratio:var(--ar,1);opacity:.17}
+.bg-deco .bd>svg{width:100%;height:100%;display:block}
+.bg-deco .bd1{left:-28px;bottom:8%;--bh:118px;transform:rotate(-10deg)}
+.bg-deco .bd2{right:-30px;top:22%;--bh:130px;transform:rotate(9deg)}
+.bg-deco .bd3{right:2%;bottom:-34px;--bh:92px;transform:rotate(-6deg)}
+.bg-deco .bd4{left:-20px;top:36%;--bh:86px;transform:rotate(8deg)}
+.bg-deco .bd5{right:-14px;bottom:27%;--bh:72px;transform:rotate(-7deg)}
+.bg-deco .bdb{position:absolute;border-radius:24px;opacity:.09}
+.bg-deco .bdb1{left:5%;top:7%;width:120px;height:120px;background:#fcbf49;transform:rotate(14deg)}
+.bg-deco .bdb2{right:5%;bottom:6%;width:140px;height:140px;background:#3aa6e8;transform:rotate(-12deg)}
+.bg-deco .bdb3{left:21%;bottom:16%;width:70px;height:70px;background:#e5399b;transform:rotate(18deg)}
+
+/* 히어로 캐릭터 퍼레이드 */
+.hero{flex-wrap:wrap;row-gap:8px}
+.hero-left{order:1}
+.hero-parade{order:2;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;position:relative;z-index:1;--bab:var(--acc,#ee1515);padding:0 2px}
+.ring{order:3}
+.nb-row{display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.nb-row .pc{position:relative;display:block;height:var(--ph,64px);aspect-ratio:var(--ar,1);flex:0 0 auto;line-height:0;animation:nbBob 2.6s ease-in-out infinite;animation-delay:calc(var(--i,0) * -0.34s);transform-origin:50% 100%}
+.nb-row .pc>svg{position:relative;z-index:1;width:100%;height:100%;filter:drop-shadow(0 3px 4px rgba(29,36,51,.14))}
+.nb-row .pc::after{content:"";position:absolute;left:10%;right:10%;bottom:-3px;height:7px;border-radius:50%;background:rgba(29,36,51,.10)}
+@keyframes nbBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-7px) rotate(1.6deg)}}
+.hero-parade .nb-row{--ph:clamp(52px,5.3vw,80px);gap:9px}
+.nb-bubble{position:relative;display:inline-block;background:#fff;border:2px solid var(--bab,#ee1515);color:var(--ink);font-size:.74rem;font-weight:900;line-height:1.25;padding:4px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 8px rgba(29,36,51,.08);word-break:keep-all}
+.nb-bubble::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;width:9px;height:9px;background:#fff;border-right:2px solid var(--bab,#ee1515);border-bottom:2px solid var(--bab,#ee1515);transform:rotate(45deg);border-radius:0 0 2px 0}
+.hero-emoji{width:74px;height:74px;border-radius:24px}
+.hero-emoji .nb-wrap{position:absolute;inset:5px}
+
+/* 카드·섹션 미니 캐릭터 */
+.nb-mini{display:inline-block;height:var(--s,28px);aspect-ratio:var(--ar,1);vertical-align:middle;line-height:0;flex:0 0 auto}
+.nb-mini>svg{width:100%;height:100%}
+.head-mascots{display:inline-flex;align-items:flex-end;gap:1px;margin-left:3px}
+.head-mascots .nb-mini{animation:nbBob 3.2s ease-in-out infinite;animation-delay:calc(var(--i,0) * -0.55s);transform-origin:50% 100%}
+.next-nb{margin-left:auto;flex:0 0 auto;height:46px;aspect-ratio:var(--ar,1);line-height:0}
+.next-nb>svg{width:100%;height:100%}
+.v-empty-friends{display:flex;flex-direction:column;align-items:center;gap:6px;--bab:#0284c7}
+.v-empty-friends .nb-row{--ph:50px}
+.sheet-friends{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 2px;--bab:#0284c7}
+.sheet-friends .nb-row{--ph:54px}
+
+/* 루틴 항목: 넘버블럭스 번호 배지 + 완료 미니 블록 */
+.item-emoji{position:relative}
+.item-no{position:absolute;right:-6px;top:-6px;min-width:19px;height:19px;padding:0 4px;border-radius:7px;display:grid;place-items:center;font-size:.62rem;font-weight:900;line-height:1;color:#fff;background:#e63946;border:2px solid #fff;box-shadow:0 2px 5px rgba(29,36,51,.18);font-variant-numeric:tabular-nums}
+.nb-c1{background:#e63946;color:#fff}.nb-c2{background:#f77f00;color:#fff}.nb-c3{background:#fcbf49;color:#5c4000}
+.nb-c4{background:#43aa4f;color:#fff}.nb-c5{background:#3aa6e8;color:#fff}.nb-c6{background:#7c5cff;color:#fff}
+.nb-c7{background:linear-gradient(135deg,#e63946,#f77f00,#fcbf49,#43aa4f,#3aa6e8,#7c5cff,#e5399b);color:#fff}
+.nb-c8{background:#e5399b;color:#fff}.nb-c9{background:#707985;color:#fff}
+.nb-c10{background:#fff;color:#e63946;border-color:#e63946}
+.item-nb{display:none;height:26px;aspect-ratio:var(--ar,1);line-height:0}
+.item-nb>svg{width:100%;height:100%}
+.item.done .item-nb{display:inline-block;animation:nbPop .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes nbPop{0%{opacity:0;transform:scale(.2) rotate(-24deg)}60%{opacity:1;transform:scale(1.2) rotate(6deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+
+@media (max-width:760px){
+  .hero-parade{order:3;flex:1 0 100%;margin-top:2px}
+  .ring{order:2}
+  .hero-parade .nb-row{--ph:54px;gap:10px}
+  .nb-bubble{font-size:.69rem;padding:3px 10px}
+  .hero-emoji{width:58px;height:58px;border-radius:19px}
+  .head-mascots .nb-mini{height:calc(var(--s,28px) * .84)}
+  .next-nb{height:38px}
+  .bg-deco .bd{opacity:.11}
+  .bg-deco .bd3,.bg-deco .bd4,.bg-deco .bdb3{display:none}
+  .bg-deco .bd1{--bh:64px;left:-18px}
+  .bg-deco .bd2{--bh:68px;right:-20px}
+  .bg-deco .bd5{--bh:48px}
+  .bg-deco .bdb1,.bg-deco .bdb2{width:76px;height:76px}
+}
+@media (max-width:560px){
+  .hero-emoji{width:52px;height:52px;border-radius:16px}
+  .hero-parade .nb-row{--ph:50px}
+  .item-nb{height:22px}
+  .item-no{min-width:17px;height:17px;font-size:.56rem;right:-5px;top:-5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .nb-row .pc,.head-mascots .nb-mini{animation:none !important}
+  .item.done .item-nb{animation:none !important}
+}
 </style>
 </head>
 <body>
+<div class="bg-deco" id="bgDeco" aria-hidden="true"></div>
 <div class="app">
   <header class="topbar"><div class="topbar-in">
     <div class="brand">
@@ -630,6 +722,7 @@ window.addEventListener('unhandledrejection',function(e){window.__kidsErrors.pus
    - v2.2.0: 저녁 루틴에 '소마셈 1장 풀기'·'수퍼파닉스 1챕터 하기' 추가,
      보상을 '오늘 루틴 다 완료 → 영상 1개 보기'로 변경, 📺 영상 탭(부모가 고른
      유튜브 교육 영상만 인앱 재생·추가·삭제·기기 간 옮기기), 포켓몬 → 넘버블럭스 전환
+   - v2.2.1: 메인 화면 곳곳에 넘버블럭스 캐릭터 퍼레이드·번호 배지·미니 캐릭터·배경 데코 추가
    - 저장 키 wonjun_routine_v2_state 유지(기존 기록·도감 개수·적립금 보존)
 ============================================================ */
 
@@ -643,7 +736,7 @@ var KEY='wonjun_routine_v2_state';
 var WKEY='wonjun_routine_v2_weather';
 var MIGRATED=false;
 var VERSION=3;
-var APPVER='2.2.0';
+var APPVER='2.2.1';
 
 /* ---------- 기본 정의 (아침·저녁만) ---------- */
 var KINDS=['morning','evening','wm','we'];
@@ -1195,6 +1288,40 @@ function friendArt(c){
   if(!c) return '';
   return '<span class="nb-wrap">'+nbSVG(c.n)+'</span>';
 }
+/* v2.2.1 — 메인 화면 넘버블럭스 데코 도우미 */
+var nbRatioCache={};
+function nbRatio(n){
+  n=Math.max(1,Math.min(100,parseInt(n,10)||1));
+  if(nbRatioCache[n]) return nbRatioCache[n];
+  var m=nbSVG(n).match(/viewBox="([^"]+)"/),r=1;
+  if(m){ var p=m[1].trim().split(/\s+/); r=(parseFloat(p[2])||1)/(parseFloat(p[3])||1); }
+  nbRatioCache[n]=r;
+  return r;
+}
+function nbMini(n,size,idx){
+  return '<span class="nb-mini" style="--s:'+(size||28)+'px;--ar:'+nbRatio(n).toFixed(2)+';--i:'+(idx||0)+'" aria-hidden="true">'+nbSVG(n)+'</span>';
+}
+function nbMascots(list,size){
+  return '<span class="head-mascots" aria-hidden="true">'+list.map(function(n,i){ return nbMini(n,size||28,i); }).join('')+'</span>';
+}
+function nbParade(nums){
+  return '<span class="nb-row" aria-hidden="true">'+nums.map(function(n,i){
+    return '<span class="pc" style="--ar:'+nbRatio(n).toFixed(2)+';--i:'+i+'">'+nbSVG(n)+'</span>';
+  }).join('')+'</span>';
+}
+function paradeFor(kind){
+  if(kind==='evening'||kind==='we') return [6,7,8,9,10];
+  if(kind==='video') return [3,5,7,10];
+  return [1,2,3,4,5];
+}
+function heroCheer(kind,done,total){
+  if(total>0&&done>=total) return '우와, 오늘 거 다 했어요!';
+  if(!done) return (kind==='evening'||kind==='we')?'같이 마무리해 보자!':'같이 시작해 볼까?';
+  var pct=Math.round(done/Math.max(1,total)*100);
+  if(pct<50) return '잘하고 있어! 계속 가자!';
+  if(pct<100) return '조금만 더 힘내자!';
+  return '와, 거의 다 했어요!';
+}
 function dailyNB(){
   var d=new Date();
   var i=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%NB_CHARS.length;
@@ -1234,6 +1361,14 @@ function applyTheme(){
   if(m) m.innerHTML=nbMarkSVG(28);
   var mt=document.querySelector('meta[name="theme-color"]');
   if(mt) mt.setAttribute('content','#fff8f0');
+  var bd=document.getElementById('bgDeco');
+  if(bd) bd.innerHTML=
+    '<span class="bdb bdb1"></span><span class="bdb bdb2"></span><span class="bdb bdb3"></span>'+
+    '<span class="bd bd1" style="--ar:'+nbRatio(10).toFixed(2)+'">'+nbSVG(10)+'</span>'+
+    '<span class="bd bd2" style="--ar:'+nbRatio(4).toFixed(2)+'">'+nbSVG(4)+'</span>'+
+    '<span class="bd bd3" style="--ar:'+nbRatio(5).toFixed(2)+'">'+nbSVG(5)+'</span>'+
+    '<span class="bd bd4" style="--ar:'+nbRatio(1).toFixed(2)+'">'+nbSVG(1)+'</span>'+
+    '<span class="bd bd5" style="--ar:'+nbRatio(7).toFixed(2)+'">'+nbSVG(7)+'</span>';
 }
 function prepDayKey(d){
   var n=(d||new Date()).getDay();
@@ -1440,7 +1575,7 @@ function stampsCardHTML(){
   for(var i=0;i<Math.min(today,10);i++) stars+='<span class="stamp">⭐</span>';
   if(today>10) stars+='<span class="stamp more">+'+(today-10)+'</span>';
   if(!today) stars='<span class="stamp-empty">아직 없어요. 루틴을 하나 끝내면 별이 쌓여요!</span>';
-  return '<div class="card-head"><h2>⭐ 오늘 모은 별</h2><span class="pill">'+today+'개</span></div>'+
+  return '<div class="card-head"><h2>⭐ 오늘 모은 별'+nbMascots([5,3])+'</h2><span class="pill">'+today+'개</span></div>'+
     '<div class="stamp-row">'+stars+'</div>'+
     '<div class="week">'+weekHTML()+'</div>'+
     '<div class="mini-row"><span>지금까지 모은 별</span><b>'+total+'개</b></div>';
@@ -1484,7 +1619,7 @@ function rewardCardHTML(){
   var pct=rc.total?Math.round(rc.done/rc.total*100):0;
   var cond=rc.mode==='evening'?'저녁 루틴만':'오늘 루틴 전체';
   var who=rc.mode==='evening'?'저녁 루틴을':'오늘 루틴을';
-  var h='<div class="card-head"><h2>🎬 오늘의 보상</h2><span class="pill">'+rc.done+'/'+rc.total+'</span></div>';
+  var h='<div class="card-head"><h2>🎬 오늘의 보상'+nbMascots([10,7])+'</h2><span class="pill">'+rc.done+'/'+rc.total+'</span></div>';
   if(!rc.met){
     h+='<div class="reward-name">오늘 루틴을 다 끝내면 <b>영상 1개</b> 보기!</div>'+
       '<div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div>'+
@@ -1503,7 +1638,7 @@ function rewardCardHTML(){
   return h;
 }
 function weatherShell(inner){
-  return '<div class="card-head"><h2>🌤️ 오늘 날씨</h2><button class="link-btn" data-act="weather" style="margin:0">새로고침</button></div>'+inner;
+  return '<div class="card-head"><h2>🌤️ 오늘 날씨'+nbMascots([5,4])+'</h2><button class="link-btn" data-act="weather" style="margin:0">새로고침</button></div>'+inner;
 }
 function tipFor(t){
   if(t>=28) return '반팔·반바지처럼 시원하게 입어요. 물을 자주 마셔요.';
@@ -1526,7 +1661,7 @@ function prepCardHTML(){
   var chips=p.list.length?p.list.map(function(v){ return '<span class="prep-chip">'+esc(v)+'</span>'; }).join('')
     :'<span class="prep-empty">등록된 준비물이 없어요. 오른쪽 <b>준비물 고치기</b>에서 넣을 수 있어요.</span>';
   return '<section class="card prep-card">'+
-    '<div class="card-head"><h2>🎒 오늘 챙길 것</h2><button class="link-btn" data-act="prep" style="margin:0">준비물 고치기 →</button></div>'+
+    '<div class="card-head"><h2>🎒 오늘 챙길 것'+nbMascots([4,2])+'</h2><button class="link-btn" data-act="prep" style="margin:0">준비물 고치기 →</button></div>'+
     '<div class="prep-chips">'+chips+'</div>'+
     '<p class="note">'+esc(p.name)+'요일에 챙길 것을 보여 줘요. 요일마다 설정에서 고칠 수 있어요.</p></section>';
 }
@@ -1534,7 +1669,10 @@ function nextCardHTML(){
   var k=currentTab(); if(k==='video') return '';
   var nx=nextItem(k);
   if(nx){
-    return '<section class="next-card"><span class="next-emoji" aria-hidden="true">'+esc(nx.e)+'</span><div class="next-body"><div class="next-tag">다음 할 일</div><div class="next-title">'+esc(nx.t)+'</div>'+(nx.at?'<div class="next-time">⏰ '+esc(nx.at)+'</div>':'')+'</div></section>';
+    var nIdx=itemsOf(k).indexOf(nx);
+    var nNum=((nIdx>=0?nIdx:0)%10)+1;
+    return '<section class="next-card"><span class="next-emoji" aria-hidden="true">'+esc(nx.e)+'</span><div class="next-body"><div class="next-tag">다음 할 일</div><div class="next-title">'+esc(nx.t)+'</div>'+(nx.at?'<div class="next-time">⏰ '+esc(nx.at)+'</div>':'')+'</div>'+
+      '<span class="next-nb" aria-hidden="true" style="--ar:'+nbRatio(nNum).toFixed(2)+'">'+nbSVG(nNum)+'</span></section>';
   }
   var rc=videoRewardCondition(),done=videoDoneToday();
   var sub;
@@ -1542,7 +1680,8 @@ function nextCardHTML(){
   else sub='아직 '+Math.max(0,rc.total-rc.done)+'개 남았어요! 다 끝내면 영상 1개 볼 수 있어요';
   return '<section class="next-card"><span class="next-emoji" aria-hidden="true">🎉</span><div class="next-body"><div class="next-tag">오늘 루틴 완료</div>'+
     '<div class="next-title">'+esc(DEFS[k].title)+'을 다 끝냈어요!</div>'+
-    '<div class="next-time">'+sub+'</div></div></section>';
+    '<div class="next-time">'+sub+'</div></div>'+
+    '<span class="next-nb" aria-hidden="true" style="--ar:'+nbRatio(10).toFixed(2)+'">'+nbSVG(10)+'</span></section>';
 }
 function renderPanel(){
   var k=currentTab();
@@ -1551,11 +1690,13 @@ function renderPanel(){
   var pct=total?Math.round(done/total*100):0;
   var main=document.getElementById('main'); if(!main) return;
 
-  var listHTML=items.map(function(it){
+  var listHTML=items.map(function(it,idx){
     var on=!!state.daily.checks[k+':'+it.id];
+    var num=(idx%10)+1;
     return '<button class="item'+(on?' done':'')+'" data-kind="'+k+'" data-id="'+esc(it.id)+'" aria-pressed="'+on+'">'+
-      '<span class="item-emoji" aria-hidden="true">'+esc(it.e)+'</span>'+
-      '<span class="item-body"><span class="item-label">'+esc(it.t)+'</span>'+(it.at?'<span class="item-at">⏰ '+esc(it.at)+'</span>':'')+'</span>'+
+      '<span class="item-emoji" aria-hidden="true">'+esc(it.e)+'<span class="item-no nb-c'+num+'">'+num+'</span></span>'+
+      '<span class="item-body"><span class="item-label">'+esc(it.t)+'</span>'+(it.at?'<span class="item-at">⏰ '+esc(it.at)+'</span>':'')+
+        '<span class="item-nb" aria-hidden="true" style="--ar:'+nbRatio(num).toFixed(2)+'">'+nbSVG(num)+'</span></span>'+
       '<span class="item-check" aria-hidden="true"><span class="ic">'+nbCheckSVG(30)+'<span class="ic-star">⭐</span></span></span></button>';
   }).join('');
 
@@ -1563,6 +1704,7 @@ function renderPanel(){
   var prepHTML=isWeekend()?'':prepCardHTML();
   var face=NB_CHARS[Math.min(unlockedCount(),NB_CHARS.length-1)];
   var heroFace=friendArt(face);
+  var headNums=(k==='evening'||k==='we')?[6,7,8]:[1,2,3];
 
   main.innerHTML='<section class="panel" style="--acc:'+accOf(k)+';--tint:'+softOf(k)+'">'+
     '<div class="hero">'+
@@ -1570,13 +1712,14 @@ function renderPanel(){
         '<div><h1 class="hero-title">'+heroTitle(k)+'</h1>'+
         '<p class="hero-sub">'+esc(d.sub)+'</p>'+
         '<span class="cd-chip" id="cdChip" style="display:none"></span></div></div>'+
+      '<div class="hero-parade" aria-hidden="true"><span class="nb-bubble" id="heroBubble">'+esc(heroCheer(k,done,total))+'</span>'+nbParade(paradeFor(k))+'</div>'+
       '<div class="ring" id="ring" style="background:conic-gradient('+accOf(k)+' '+(pct*3.6)+'deg, rgba(29,36,51,.08) '+(pct*3.6)+'deg)" aria-label="완료 '+done+'/'+total+'">'+
         '<div class="ring-in"><b id="ringPct">'+pct+'%</b><span id="ringCount">'+done+'/'+total+'</span></div></div>'+
     '</div>'+
     '<div class="panel-grid">'+
       '<div class="col-main">'+
         '<section class="card">'+
-          '<div class="card-head"><h2>'+d.emoji+' '+esc(d.title)+'</h2><span class="pill" id="cnt-'+k+'">'+done+'/'+total+'</span></div>'+
+          '<div class="card-head"><h2>'+d.emoji+' '+esc(d.title)+nbMascots(headNums)+'</h2><span class="pill" id="cnt-'+k+'">'+done+'/'+total+'</span></div>'+
           '<div class="list" id="list">'+listHTML+'</div>'+
           '<p class="note" id="listNote">'+(total&&done===total?'🎉 모두 끝냈어요! 정말 잘했어요.':'넘버블럭스를 눌러 <b>별</b>을 모아 보세요.')+'</p>'+
         '</section>'+nextHTML+prepHTML+
@@ -1586,7 +1729,7 @@ function renderPanel(){
         '<section class="card" id="cardDex">'+dexCardHTML()+'</section>'+
         '<section class="card'+rewardCardClass()+'" id="cardReward">'+rewardCardHTML()+'</section>'+
         '<section class="card" id="cardWeather">'+weatherShell('<div class="weather"><div class="w-emoji">🌤️</div><div><div class="w-temp">--°</div><div class="w-desc">날씨를 불러오는 중…</div></div></div>')+'</section>'+
-        '<section class="card"><div class="card-head"><h2>💛 오늘의 한마디</h2></div>'+
+        '<section class="card"><div class="card-head"><h2>💛 오늘의 한마디'+nbMascots([8,7])+'</h2></div>'+
           '<p class="praise-text">“'+esc(praiseOfDay())+'”</p>'+
           '<button class="praise-btn" data-act="praise">🔊 읽어 주기</button>'+
         '</section>'+
@@ -1625,6 +1768,8 @@ function updateNumbers(){
   var rc=document.getElementById('ringCount'); if(rc) rc.textContent=done+'/'+total;
   var ring=document.getElementById('ring');
   if(ring) ring.style.background='conic-gradient('+accOf(k)+' '+(pct*3.6)+'deg, rgba(29,36,51,.08) '+(pct*3.6)+'deg)';
+  var hb=document.getElementById('heroBubble');
+  if(hb) hb.textContent=heroCheer(k,done,total);
   var note=document.getElementById('listNote');
   if(note) note.innerHTML=(total&&done===total)?'🎉 모두 끝냈어요! 정말 잘했어요.':'넘버블럭스를 눌러 <b>별</b>을 모아 보세요.';
   [].forEach.call(document.querySelectorAll('.tab'),function(b){
@@ -1683,9 +1828,10 @@ function renderVideoPanel(){
   var heroSub=unlocked?(done?'오늘의 영상 1개를 봤어요. 내일 또 만나요!':'오늘의 영상 1개를 볼 수 있어요. 영상을 하나만 고르자!'):
     (rc.mode==='evening'?'저녁 루틴을 다 끝내면 영상 1개를 볼 수 있어요':'오늘 루틴을 다 끝내면 영상 1개를 볼 수 있어요');
   var heroChip=unlocked?(done?'✅ 오늘의 영상 완료':'🎬 오늘의 영상 1개 열림'):('🔒 아직 '+left+'개 남았어요');
+  var vBubble=unlocked?(done?'오늘 거 다 봤어요!':'영상 보러 가자!'):'루틴 끝내고 보자!';
   var vlist='';
   if(!vids.length){
-    vlist='<div class="v-empty"><div class="v-empty-emoji" aria-hidden="true">📺</div>'+
+    vlist='<div class="v-empty"><div class="v-empty-friends" aria-hidden="true"><span class="nb-bubble">영상을 같이 골라 담아 보자!</span>'+nbParade([1,2,3])+'</div>'+
       '<p class="v-empty-title">아직 등록된 교육 영상이 없어요.</p>'+
       '<p class="v-empty-desc">아래 <b>+ 영상 추가</b>에서 유튜브 링크를 붙여 넣어 원준이에게 보여줄 영상만 골라 담아 보세요!</p>'+
       '<button class="btn primary" data-vact="'+(parentUnlocked?'add':'parentadd')+'">'+(parentUnlocked?'➕ 영상 추가':'🔓 부모 모드로 영상 추가')+'</button></div>';
@@ -1698,23 +1844,24 @@ function renderVideoPanel(){
         '<div><h1 class="hero-title">'+esc(state.settings.kidName)+'의 영상 보기'+(unlocked&&!done?' <b>열림!</b>':'')+'</h1>'+
         '<p class="hero-sub">'+esc(heroSub)+'</p>'+
         '<span class="cd-chip" id="videoStateChip">'+heroChip+'</span></div></div>'+
+      '<div class="hero-parade" aria-hidden="true"><span class="nb-bubble">'+esc(vBubble)+'</span>'+nbParade(paradeFor('video'))+'</div>'+
       '<div class="ring" style="background:conic-gradient(#0284c7 '+(pct*3.6)+'deg, rgba(29,36,51,.08) '+(pct*3.6)+'deg)" aria-label="루틴 완료 '+rc.done+'/'+rc.total+'">'+
         '<div class="ring-in"><b>'+pct+'%</b><span>'+rc.done+'/'+rc.total+'</span></div></div>'+
     '</div>'+
     '<div class="panel-grid">'+
       '<div class="col-main">'+
-        '<section class="card"><div class="card-head"><h2>📺 교육 영상 목록</h2><span class="pill">'+vids.length+'개</span></div>'+
+        '<section class="card"><div class="card-head"><h2>📺 교육 영상 목록'+nbMascots([5,10])+'</h2><span class="pill">'+vids.length+'개</span></div>'+
           vlist+
           '<p class="note">영상은 엄마가 고른 것만 보여요. 유튜브 추천 영상으로 넘어가지 않게 앱 안에서 재생돼요.</p>'+
         '</section>'+
-        '<section class="card" id="cardVideosHelp"><div class="card-head"><h2>💡 어떤 영상을 담아요?</h2></div>'+
+        '<section class="card" id="cardVideosHelp"><div class="card-head"><h2>💡 어떤 영상을 담아요?'+nbMascots([4,2])+'</h2></div>'+
           '<p class="note">교육적인 영상만 골라 담아 주세요. 유튜브 링크만 붙여 넣으면 제목은 자동으로 가져오고, 기기끼리 <b>📤 내보내기 → 📥 가져오기</b>로 목록을 그대로 옮길 수 있어요.</p>'+
         '</section>'+
       '</div>'+
       '<aside class="col-side">'+
         '<section class="card'+rewardCardClass()+'" id="cardReward">'+rewardCardHTML()+'</section>'+
         parentCardHTML()+
-        '<section class="card"><div class="card-head"><h2>👀 오늘 영상 상태</h2></div>'+
+        '<section class="card"><div class="card-head"><h2>👀 오늘 영상 상태'+nbMascots([7])+'</h2></div>'+
           '<p class="note">'+(parentUnlocked?'🔓 <b>부모 모드</b>가 켜져 있어서 루틴을 다 끝내지 않아도 미리보기·테스트 재생이 돼요.':
             (unlocked?(done?'✅ 오늘의 영상 1개를 봤어요. 내일 또 볼 수 있어요.':'🎬 오늘의 영상 1개가 열렸어요!'):('🔒 아직 <b>'+left+'개</b> 남았어요! 보상 조건: '+cond)))+'</p></section>'+
       '</aside>'+
@@ -1724,6 +1871,7 @@ function openVideoGate(reason){
   var rc=videoRewardCondition(),left=Math.max(0,rc.total-rc.done);
   var msg=reason==='done'?'오늘의 영상은 이미 봤어요!<br>내일 또 볼 수 있어요 🎬':'먼저 오늘 루틴을 다 끝내자!<br>아직 <b>'+left+'개</b> 남았어요.';
   openSheet('<div class="sheet-head"><h2>'+(reason==='done'?'✅ 오늘 영상 완료':'🔒 아직 영상을 볼 수 없어요')+'</h2><button class="x" data-close aria-label="닫기">✕</button></div>'+
+    '<div class="sheet-friends" aria-hidden="true"><span class="nb-bubble">'+(reason==='done'?'오늘은 여기까지! 내일 또 보자':'루틴을 먼저 끝내자!')+'</span>'+nbParade(reason==='done'?[10,7]:[1,2,3])+'</div>'+
     '<p class="sheet-desc" style="text-align:center;font-size:1rem;margin-top:12px">'+msg+'</p>'+
     '<div class="sheet-actions" style="justify-content:center"><button class="btn ghost" data-close>알겠어요</button>'+
     (reason!=='done'?'<button class="btn primary" id="goRoutine">📋 루틴 하러 가기</button>':'')+'</div>');
