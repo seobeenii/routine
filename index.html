@@ -626,8 +626,10 @@ body{
 @keyframes nbPop{0%{opacity:0;transform:scale(.2) rotate(-24deg)}60%{opacity:1;transform:scale(1.2) rotate(6deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 
 @media (max-width:760px){
-  .hero-parade{order:3;flex:1 0 100%;margin-top:2px}
-  .ring{order:2}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:8px}
+  .hero-left{grid-column:1;grid-row:1;min-width:0}
+  .ring{grid-column:2;grid-row:1;justify-self:end}
+  .hero-parade{grid-column:1 / -1;grid-row:2;width:100%;margin-top:2px}
   .hero-parade .nb-row{--ph:54px;gap:10px}
   .nb-bubble{font-size:.69rem;padding:3px 10px}
   .hero-emoji{width:58px;height:58px;border-radius:19px}
