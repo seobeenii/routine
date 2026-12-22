@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff5f4">
-<meta name="description" content="원준이의 아침·저녁 루틴 체크 대시보드. 몬스터볼 체크와 포켓몬 도감, 몬스터볼 벽시계, 별 20개마다 3,000원 적립까지.">
+<meta name="description" content="원준이의 아침·저녁 루틴 체크 대시보드. 넘버블럭스 블록 체크와 1~100 넘버블럭스 도감(하루 1명), 알록달록 넘버블럭스 시계, 오늘 루틴을 다 끝내면 보는 교육 영상 1개까지.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -195,11 +195,11 @@ main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:10px clamp(12px,2.
   background:#f4f8ff;box-shadow:inset 0 0 0 1.5px rgba(29,36,51,.09);transition:background .2s,box-shadow .2s;
 }
 .ic{position:relative;width:30px;height:30px;display:grid;place-items:center}
-.ic svg{width:100%;height:100%;display:block;transition:transform .25s}
-.item:hover .ic svg{transform:scale(1.06)}
+.ic .ic-block{width:100%;height:100%;display:block;transition:transform .25s}
+.item:hover .ic .ic-block{transform:scale(1.06)}
 .ic-star{position:absolute;font-size:1rem;line-height:1;opacity:0;transform:scale(.2)}
 .item.done .item-check{background:linear-gradient(140deg,#fff5c9,#fff);box-shadow:inset 0 0 0 2px var(--yellow)}
-.item.done .ic svg{animation:ballOpen .5s ease-out both}
+.item.done .ic .ic-block{animation:ballOpen .5s ease-out both}
 .item.done .ic-star{animation:starPop .55s cubic-bezier(.2,.9,.3,1.4) .15s both}
 @keyframes ballOpen{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.16) rotate(-10deg)}100%{transform:scale(.25) rotate(24deg);opacity:0}}
 @keyframes starPop{0%{opacity:0;transform:scale(.2) rotate(-40deg)}60%{opacity:1;transform:scale(1.28) rotate(6deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
@@ -238,7 +238,7 @@ main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:10px clamp(12px,2.
 .mini-row{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px;font-size:.78rem;color:var(--faint);font-weight:700}
 .mini-row b{font-size:1.02rem;color:var(--ink);font-weight:900}
 
-/* ===== 포켓몬 도감 ===== */
+/* ===== 넘버블럭스 도감 ===== */
 #cardDex{padding:0;background:transparent;border:0;box-shadow:none}
 .dex{border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
 .dex-top{
@@ -397,7 +397,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .prep-empty{font-size:.84rem;color:var(--faint);font-weight:700}
 .prep-card .card-head .link-btn{margin:0}
 
-/* ===== 포켓몬 아트 ===== */
+/* ===== 넘버블럭스 아트 ===== */
 .pk{position:absolute;inset:0;display:grid;place-items:center}
 .pk>span,.pk>img{grid-area:1/1}
 .pk.has-img .pk-emo{display:none}
@@ -416,13 +416,13 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .prep-row .pr-day span{font-size:.7rem;font-weight:800;color:var(--faint)}
 textarea.input{min-height:60px;resize:vertical;line-height:1.55;font-size:.9rem;margin-top:2px}
 
-/* ===== 큰 몬스터볼 벽시계 ===== */
+/* ===== 큰 넘버블럭스 시계 ===== */
 .bc-wrap{display:grid;place-items:center;gap:10px;margin-top:6px}
 .bc-svg{width:min(330px,76vw);height:auto;filter:drop-shadow(0 10px 22px rgba(200,16,15,.18))}
 .bc-sent{font-size:1.06rem;font-weight:900;text-align:center;line-height:1.4;word-break:keep-all}
 .bc-sub{font-size:.79rem;color:var(--faint);font-weight:700;text-align:center;line-height:1.55;word-break:keep-all}
-.bc-hournum{font-size:12px;font-weight:900;fill:#3b2c00;font-family:var(--font)}
-.bc-minnum{font-size:8.5px;font-weight:800;fill:#8d97a8;font-family:var(--font)}
+.bc-hournum{font-size:11.5px;font-weight:900;font-family:var(--font)}
+.bc-minnum{font-size:8px;font-weight:800;fill:#8d97a8;font-family:var(--font)}
 
 /* 세그먼트 버튼 */
 .seg{display:flex;gap:6px;margin-top:10px}
@@ -504,6 +504,60 @@ textarea.input{min-height:60px;resize:vertical;line-height:1.55;font-size:.9rem;
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s !important;transition-duration:.001s !important}
 }
+/* ===== 넘버블럭스 테마 ===== */
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none;
+  background:linear-gradient(90deg,#e63946 0 14.28%,#f77f00 0 28.57%,#fcbf49 0 42.85%,#43aa4f 0 57.14%,#3aa6e8 0 71.42%,#7c5cff 0 85.71%,#e5399b 0);}
+.hero::before{background:conic-gradient(#e63946 0 60deg,#f77f00 0 120deg,#fcbf49 0 180deg,#43aa4f 0 240deg,#3aa6e8 0 300deg,#7c5cff 0 360deg);opacity:.11;border-radius:50%}
+.nb-svg{width:100%;height:100%;display:block;overflow:visible}
+.nb-svg text{font-family:var(--font)}
+.dex-top{background:linear-gradient(100deg,#e63946 0 16%,#f77f00 16% 32%,#fcbf49 32% 48%,#43aa4f 48% 64%,#3aa6e8 64% 80%,#7c5cff 80% 100%);border-bottom:3px solid var(--navy);gap:8px}
+.dex-title{font-size:.74rem;font-weight:900;letter-spacing:.08em;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.nb-dots{display:flex;gap:3px;flex:0 0 auto}
+.nb-dots i{width:8px;height:8px;border-radius:3px;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.dex-count{background:rgba(29,36,51,.34)}
+.dc .nb-wrap{position:absolute;left:3px;right:3px;top:7px;bottom:2px;display:grid;place-items:center}
+.dc.locked .nb-wrap{filter:brightness(0) opacity(.22)}
+.dc-lock{font-size:.68rem;line-height:1;right:2px;bottom:2px;opacity:.85}
+.hero-emoji .nb-wrap{position:absolute;inset:4px;display:grid;place-items:center}
+.hero-emoji .nb-wrap svg{width:100%;height:100%}
+.dex-cell .em{height:82px;margin-top:10px}
+.dex-cell .em .nb-wrap{position:absolute;inset:0;display:grid;place-items:center;padding:0 3px}
+.dex-cell .nm{font-size:.72rem;line-height:1.2}
+.dex-cell.locked .nb-wrap{filter:brightness(0) opacity(.18)}
+.tab-video.on{background:linear-gradient(120deg,#38bdf8,#0284c7);border-color:#0284c7;box-shadow:0 8px 18px rgba(2,132,199,.28)}
+
+/* ===== 영상 탭 ===== */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.v-card{position:relative;display:flex;flex-direction:column;border-radius:18px;background:#f8fbff;border:1px solid var(--line);overflow:hidden}
+.v-open{display:flex;flex-direction:column;text-align:left;width:100%}
+.v-thumb{position:relative;display:block;aspect-ratio:16/9;background:#e8eef7;overflow:hidden}
+.v-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.v-thumb .v-cat{position:absolute;left:8px;top:8px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.94);font-size:.68rem;font-weight:900;color:#0f4c81;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.v-thumb .v-play{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.95);font-size:1rem;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.2);color:#e63946;line-height:1}
+.v-card.locked .v-thumb img{filter:grayscale(.5) brightness(.92)}
+.v-card.locked .v-play{color:#5b6a80}
+.v-info{display:flex;flex-direction:column;gap:3px;padding:9px 11px 11px}
+.v-title{font-size:.9rem;font-weight:900;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v-memo{font-size:.73rem;font-weight:700;color:var(--soft);word-break:keep-all}
+.v-lock{font-size:.72rem;font-weight:800;color:#0f4c81}
+.v-lock:empty{display:none}
+.v-acts{display:flex;gap:5px;justify-content:flex-end;padding:0 9px 9px}
+.v-act{width:32px;height:32px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:900;color:var(--soft)}
+.v-act:disabled{opacity:.32}
+.v-act.del{color:#d92b4b;background:#ffeef1;border-color:#ffd3dc}
+.v-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 10px 18px}
+.v-empty-emoji{font-size:2.6rem;line-height:1}
+.v-empty-title{font-size:1rem;font-weight:900}
+.v-empty-desc{font-size:.84rem;color:var(--soft);font-weight:600;line-height:1.5;word-break:keep-all;max-width:380px}
+.v-empty .btn{margin-top:8px}
+.parent-btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.parent-btns .btn{padding:9px 13px;font-size:.82rem}
+.player-wrap{position:relative;width:100%;aspect-ratio:16/9;margin-top:10px;border-radius:16px;overflow:hidden;background:#000}
+.player-frame{position:absolute;inset:0;width:100%;height:100%;border:0}
+.form-err{font-size:.78rem;font-weight:800;color:#d92b4b;margin-top:7px;min-height:1em}
+.code-area{min-height:86px;font-size:.76rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.vid-note{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;color:#1a7f47;background:#eafaf0;border:1px solid #b7ebc9;border-radius:12px;padding:8px 10px;margin-top:9px;word-break:keep-all}
+@media (max-width:560px){ .video-grid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -515,25 +569,27 @@ textarea.input{min-height:60px;resize:vertical;line-height:1.55;font-size:.9rem;
         <button id="nameBtn" class="brand-name" title="아이 이름 바꾸기">
           <span id="brandName">우리아이</span>의 루틴 <span class="pencil" aria-hidden="true">✏️</span>
         </button>
-        <span class="brand-sub">아침·저녁 루틴 · 포켓몬 스타일</span>
+        <span class="brand-sub">아침·저녁 루틴 · 넘버블럭스 스타일</span>
       </div>
     </div>
     <div class="top-right">
       <button id="clockBtn" class="clock" type="button" aria-label="지금 시각 · 누르면 큰 시계를 보여 줘요" title="큰 시계 보기">
         <svg class="analog" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="47.5" fill="#ffffff"/>
-          <path d="M2.5 50A47.5 47.5 0 0 1 97.5 50Z" fill="#ee1515"/>
-          <path d="M2.5 50A47.5 47.5 0 0 0 97.5 50Z" fill="#ffffff"/>
-          <circle cx="50" cy="50" r="47.5" fill="none" stroke="#1d2433" stroke-width="3"/>
-          <rect x="1.2" y="46.9" width="12.5" height="6.2" fill="#1d2433"/>
-          <rect x="86.3" y="46.9" width="12.5" height="6.2" fill="#1d2433"/>
-          <circle cx="50" cy="50" r="37" fill="#fffdf8" stroke="#1d2433" stroke-width="1.8"/>
+          <path d="M50 7 A43 43 0 0 1 87.2 28.5" stroke="#e63946" stroke-width="6.5" fill="none"/>
+          <path d="M87.2 28.5 A43 43 0 0 1 87.2 71.5" stroke="#f77f00" stroke-width="6.5" fill="none"/>
+          <path d="M87.2 71.5 A43 43 0 0 1 50 93" stroke="#fcbf49" stroke-width="6.5" fill="none"/>
+          <path d="M50 93 A43 43 0 0 1 12.8 71.5" stroke="#43aa4f" stroke-width="6.5" fill="none"/>
+          <path d="M12.8 71.5 A43 43 0 0 1 12.8 28.5" stroke="#3aa6e8" stroke-width="6.5" fill="none"/>
+          <path d="M12.8 28.5 A43 43 0 0 1 50 7" stroke="#7c5cff" stroke-width="6.5" fill="none"/>
+          <circle cx="50" cy="50" r="36" fill="#fffdf8" stroke="#1d2433" stroke-width="1.6"/>
           <g id="ticks"></g>
           <g id="anNums"></g>
           <line id="hourHand" class="an-hand" x1="50" y1="50" x2="50" y2="35.5" stroke="#1d2433" stroke-width="5" stroke-linecap="round"/>
-          <line id="minHand" class="an-hand" x1="50" y1="50" x2="50" y2="26.5" stroke="#ee1515" stroke-width="3.6" stroke-linecap="round"/>
-          <circle cx="50" cy="50" r="5.2" fill="#ffffff" stroke="#1d2433" stroke-width="2.4"/>
-          <circle cx="50" cy="50" r="1.9" fill="#1d2433"/>
+          <line id="minHand" class="an-hand" x1="50" y1="50" x2="50" y2="26.5" stroke="#e63946" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="6" fill="#fcbf49" stroke="#1d2433" stroke-width="2"/>
+          <circle cx="47.2" cy="49" r="1" fill="#1d2433"/><circle cx="52.8" cy="49" r="1" fill="#1d2433"/>
+          <path d="M47 52.4 Q50 54.8 53 52.4" fill="none" stroke="#1d2433" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
         <div class="clock-text"><b id="clockTime">--:--</b><span id="clockDate">--</span></div>
       </button>
@@ -545,7 +601,7 @@ textarea.input{min-height:60px;resize:vertical;line-height:1.55;font-size:.9rem;
 
   <nav class="tabbar" id="tabbar" aria-label="루틴 탭"></nav>
   <main id="main"></main>
-  <footer class="foot"><span id="footNote">체크·별·도감·적립금은 이 기기에만 저장돼요 · 기기마다 따로 저장됩니다</span></footer>
+  <footer class="foot"><span id="footNote">체크·별·넘버블럭스 도감·영상 목록은 이 기기에만 저장돼요 · 기기마다 따로 저장됩니다</span></footer>
 </div>
 
 <video id="keepVideo" src="sleep.mp4" playsinline muted loop preload="auto" aria-hidden="true"
@@ -565,32 +621,42 @@ window.addEventListener('unhandledrejection',function(e){window.__kidsErrors.pus
 'use strict';
 
 /* ============================================================
-   원준이의 매일 루틴 v2.0.0 — kids-routine-cqp v1.2.0 기반 맞춤판
+   원준이의 매일 루틴 v2.2.0 — kids-routine-cqp v1.2.0 기반 맞춤판
    - 서버·클라우드 없이 localStorage 에만 저장 (기기별 독립)
-   - 아침·저녁 2탭 · 몬스터볼 체크 · 포켓몬 도감 · 몬스터볼 벽시계
-   - v2.0.0(원준이판): 아침·저녁 항목 맞춤, 월 실내화·화 독서가방,
-     별 20개마다 3,000원 적립금 · 모아서 쓰기(사용 내역), 수원·08:00 기본값
-   - 저장 키를 wonjun_routine_v2_* 로 분리해 이전 버전 저장값과 섞이지 않음
+   - 아침·저녁 2탭 + 📺 영상 탭 · 넘버블럭스 블록 체크 · 1~100 넘버블럭스 도감 · 알록달록 시계
+   - v2.0.0: 아침·저녁 항목 맞춤, 월 실내화·화 독서가방, 수원·08:00 기본값
+   - v2.1.0: 도감 100마리 · 하루 1마리 해금
+   - v2.2.0: 저녁 루틴에 '소마셈 1장 풀기'·'수퍼파닉스 1챕터 하기' 추가,
+     보상을 '오늘 루틴 다 완료 → 영상 1개 보기'로 변경, 📺 영상 탭(부모가 고른
+     유튜브 교육 영상만 인앱 재생·추가·삭제·기기 간 옮기기), 포켓몬 → 넘버블럭스 전환
+   - 저장 키 wonjun_routine_v2_state 유지(기존 기록·도감 개수·적립금 보존)
 ============================================================ */
+
+/* ============================================================
+   기본 교육 영상 목록 — 엄마(서빈 님)가 고른 유튜브 영상만 여기에 추가해요.
+   형식: { id:'유튜브 11자리 ID', title:'제목', cat:'수학', memo:'10분짜리' }
+   여기에 넣으면 모든 기기의 📺 영상 탭에 기본으로 보여요.
+============================================================ */
+const DEFAULT_VIDEOS = [];
 var KEY='wonjun_routine_v2_state';
 var WKEY='wonjun_routine_v2_weather';
 var MIGRATED=false;
-var VERSION=2;
-var APPVER='2.1.0';
+var VERSION=3;
+var APPVER='2.2.0';
 
 /* ---------- 기본 정의 (아침·저녁만) ---------- */
 var KINDS=['morning','evening','wm','we'];
 var WEEKDAY=['morning','evening'];
 var WEEKEND=['wm','we'];
 var DEFS={
-  morning:{tab:'아침',title:'아침 루틴',full:'평일 아침',emoji:'🌅',acc:'#ee1515',soft:'#ffe6e3',greet:'좋은 아침이에요',sub:'하나씩 끝내고 몬스터볼을 열어요'},
+  morning:{tab:'아침',title:'아침 루틴',full:'평일 아침',emoji:'🌅',acc:'#ee1515',soft:'#ffe6e3',greet:'좋은 아침이에요',sub:'하나씩 끝내고 넘버블럭스를 열어요'},
   evening:{tab:'저녁',title:'저녁 루틴',full:'평일 저녁',emoji:'🌙',acc:'#5b4bd6',soft:'#eae7ff',greet:'오늘 하루도 수고했어요',sub:'양치하고 일찍 잠자리에 들어요'},
   wm:{tab:'아침',title:'주말 아침',full:'주말 아침',emoji:'🌅',acc:'#ee1515',soft:'#ffe6e3',greet:'주말 아침이에요',sub:'느긋하게 하루를 시작해요'},
   we:{tab:'저녁',title:'주말 저녁',full:'주말 저녁',emoji:'🌙',acc:'#5b4bd6',soft:'#eae7ff',greet:'주말 저녁이에요',sub:'오늘 하루도 마무리해요'}
 };
 var BASE={
   morning:[['🚽','화장실 다녀오기','07:00'],['🧼','세수하고 양치하기','07:10'],['🍚','아침 맛있게 먹기','07:30'],['👕','옷 갈아입기','07:45'],['🎒','가방 챙기기','07:55'],['🥤','물통·수저통 챙기기','07:57']],
-  evening:[['🙌','손 씻기',''],['🍲','저녁 맛있게 먹기',''],['🧸','장난감 정리하기',''],['🥤','내일 물·간식 챙기기',''],['📝','언어전달장 쓰기',''],['🛁','목욕하기',''],['🦷','양치하기',''],['😴','일찍 잠자리 들기','21:00']],
+  evening:[['🙌','손 씻기','','e1'],['🍲','저녁 맛있게 먹기','','e2'],['🧸','장난감 정리하기','','e3'],['🥤','내일 물·간식 챙기기','','e4'],['📝','언어전달장 쓰기','','e5'],['🔢','소마셈 1장 풀기','','e9'],['🔤','수퍼파닉스 1챕터 하기','','e10'],['🛁','목욕하기','','e6'],['🦷','양치하기','','e7'],['😴','일찍 잠자리 들기','21:00','e8']],
   wm:[['🛏️','이불 정리하기',''],['🙌','손 씻기',''],['💧','물 마시기',''],['🍳','아침 맛있게 먹기',''],['🧼','세수하고 양치하기','']],
   we:[['🙌','손 씻기',''],['💧','물 마시기',''],['🍲','저녁 맛있게 먹기',''],['🧸','장난감 정리하기',''],['🚿','씻고 샤워하기',''],['🦷','양치하기',''],['😴','일찍 자기','']]
 };
@@ -608,63 +674,146 @@ var PREP_DEF={
 };
 
 
-/* 포켓몬 도감 100마리 — 공식 아트워크는 PokeAPI CDN에서 불러오고, 실패하면 이모지로 보여 줘요.
-   하루에 딱 1마리씩, 오늘 별을 목표만큼 모으면 순서대로 한 마리가 찾아와요.
-   (앞 20마리는 처음 순서 그대로, 나머지는 원준이 영어 앱의 100마리 목록에서 채웠어요) */
-var POKES=[
-  {id:1,n:'이상해씨',e:'🌱',ty:'풀·독'},{id:4,n:'파이리',e:'🔥',ty:'불꽃'},
-  {id:7,n:'꼬부기',e:'💧',ty:'물'},{id:25,n:'피카츄',e:'⚡',ty:'전기'},
-  {id:133,n:'이브이',e:'🦊',ty:'노말'},{id:39,n:'푸린',e:'🎀',ty:'노말·페어리'},
-  {id:54,n:'고라파덕',e:'🐤',ty:'물'},{id:63,n:'캐이시',e:'🥄',ty:'에스퍼'},
-  {id:143,n:'잠만보',e:'😴',ty:'노말'},{id:129,n:'잉어킹',e:'🐟',ty:'물'},
-  {id:175,n:'토게피',e:'🥚',ty:'페어리'},{id:52,n:'나옹',e:'🐱',ty:'노말'},
-  {id:3,n:'이상해꽃',e:'🌺',ty:'풀·독'},{id:6,n:'리자몽',e:'🐉',ty:'불꽃·비행'},
-  {id:9,n:'거북왕',e:'🐢',ty:'물'},{id:149,n:'망나뇽',e:'🐲',ty:'드래곤·비행'},
-  {id:196,n:'에브이',e:'🌞',ty:'에스퍼'},{id:448,n:'루카리오',e:'🐺',ty:'격투·강철'},
-  {id:150,n:'뮤츠',e:'🧠',ty:'에스퍼'},{id:151,n:'뮤',e:'✨',ty:'에스퍼'},
-  {id:172,n:'피츄',e:'⚡',ty:'전기'},{id:700,n:'님피아',e:'🎀',ty:'페어리'},
-  {id:393,n:'팽도리',e:'🐧',ty:'물'},{id:132,n:'메타몽',e:'🫠',ty:'노말'},
-  {id:94,n:'팬텀',e:'👻',ty:'고스트·독'},{id:152,n:'치코리타',e:'🌿',ty:'풀'},
-  {id:155,n:'브케인',e:'🔥',ty:'불꽃'},{id:183,n:'마릴',e:'💧',ty:'물·페어리'},
-  {id:417,n:'파치리스',e:'⚡',ty:'전기'},{id:427,n:'이어롤',e:'🐰',ty:'노말'},
-  {id:702,n:'데덴네',e:'⚡',ty:'전기·페어리'},{id:79,n:'야돈',e:'🦛',ty:'물·에스퍼'},
-  {id:37,n:'식스테일',e:'🦊',ty:'불꽃'},{id:58,n:'가디',e:'🐕',ty:'불꽃'},
-  {id:131,n:'라프라스',e:'🐢',ty:'물·얼음'},{id:147,n:'미뇽',e:'🐍',ty:'드래곤'},
-  {id:35,n:'삐삐',e:'🌙',ty:'페어리'},{id:197,n:'블래키',e:'🌙',ty:'악'},
-  {id:471,n:'글레이시아',e:'❄️',ty:'얼음'},{id:470,n:'리피아',e:'🍃',ty:'풀'},
-  {id:134,n:'샤미드',e:'🌊',ty:'물'},{id:135,n:'쥬피썬더',e:'⚡',ty:'전기'},
-  {id:136,n:'부스터',e:'🔥',ty:'불꽃'},{id:778,n:'따라큐',e:'🎭',ty:'고스트·페어리'},
-  {id:722,n:'나몰빼미',e:'🦉',ty:'풀·비행'},{id:725,n:'냐오불',e:'🐱',ty:'불꽃'},
-  {id:728,n:'누리공',e:'🦭',ty:'물'},{id:813,n:'염버니',e:'🐇',ty:'불꽃'},
-  {id:816,n:'울머기',e:'🦎',ty:'물'},{id:810,n:'흥나숭',e:'🐵',ty:'풀'},
-  {id:909,n:'뜨아거',e:'🐊',ty:'불꽃'},{id:906,n:'나오하',e:'🐈',ty:'풀'},
-  {id:912,n:'꾸왁스',e:'🦆',ty:'물'},{id:921,n:'빠모',e:'🐭',ty:'전기'},
-  {id:26,n:'라이츄',e:'⚡',ty:'전기'},{id:40,n:'푸크린',e:'🎈',ty:'노말·페어리'},
-  {id:113,n:'럭키',e:'🥚',ty:'노말'},{id:311,n:'플러시',e:'🔌',ty:'전기'},
-  {id:385,n:'지라치',e:'🌟',ty:'강철·에스퍼'},{id:494,n:'비크티니',e:'🎁',ty:'에스퍼·불꽃'},
-  {id:490,n:'마나피',e:'💠',ty:'물'},{id:547,n:'엘풍',e:'🌬️',ty:'풀·페어리'},
-  {id:656,n:'개구마르',e:'🐸',ty:'물'},{id:249,n:'루기아',e:'🕊️',ty:'에스퍼·비행'},
-  {id:250,n:'칠색조',e:'🌈',ty:'불꽃·비행'},{id:251,n:'세레비',e:'🍀',ty:'에스퍼·풀'},
-  {id:382,n:'가이오가',e:'🐋',ty:'물'},{id:383,n:'그란돈',e:'🦖',ty:'땅'},
-  {id:384,n:'레쿠쟈',e:'🐉',ty:'드래곤·비행'},{id:445,n:'한카리아스',e:'🦈',ty:'드래곤·땅'},
-  {id:447,n:'리오르',e:'🐺',ty:'격투'},{id:658,n:'개굴닌자',e:'🥷',ty:'물·악'},
-  {id:212,n:'핫삼',e:'🦀',ty:'벌레·강철'},{id:130,n:'갸라도스',e:'🐟',ty:'물·비행'},
-  {id:59,n:'윈디',e:'🐕',ty:'불꽃'},{id:38,n:'나인테일',e:'🦊',ty:'불꽃'},
-  {id:123,n:'스라크',e:'🦗',ty:'벌레·비행'},{id:144,n:'프리져',e:'🧊',ty:'얼음·비행'},
-  {id:145,n:'썬더',e:'⚡',ty:'전기·비행'},{id:146,n:'파이어',e:'🔥',ty:'불꽃·비행'},
-  {id:248,n:'마기라스',e:'🦖',ty:'바위·악'},{id:245,n:'스이쿤',e:'💧',ty:'물'},
-  {id:258,n:'물짱이',e:'🐟',ty:'물'},{id:255,n:'아차모',e:'🐥',ty:'불꽃'},
-  {id:252,n:'나무지기',e:'🦎',ty:'풀'},{id:282,n:'가디안',e:'💃',ty:'에스퍼·페어리'},
-  {id:373,n:'보만다',e:'🐉',ty:'드래곤·비행'},{id:479,n:'로토무',e:'🔌',ty:'전기·고스트'},
-  {id:487,n:'기라티나',e:'🐲',ty:'고스트·드래곤'},{id:491,n:'다크라이',e:'🌑',ty:'악'},
-  {id:501,n:'수댕이',e:'🦦',ty:'물'},{id:570,n:'조로아',e:'🦊',ty:'악'},
-  {id:613,n:'코고미',e:'🐻',ty:'얼음'},{id:643,n:'레시라무',e:'🔥',ty:'드래곤'},
-  {id:644,n:'제크로무',e:'⚡',ty:'드래곤'},{id:653,n:'푸호꼬',e:'🦊',ty:'불꽃'},
-  {id:744,n:'암멍이',e:'🐶',ty:'바위'},{id:792,n:'루나아라',e:'🦇',ty:'에스퍼·고스트'},
-  {id:926,n:'쫀도기',e:'🐶',ty:'페어리'},{id:1008,n:'미라이돈',e:'🏍️',ty:'전기·드래곤'}
-];
+/* 넘버블럭스 도감 100명 — 1~100 숫자 블록 캐릭터를 인라인 SVG로 직접 그려요.
+   인터넷·외부 이미지 없이도 색·모양·숫자(Numberling)가 그대로 보이고,
+   하루에 딱 1명씩, 오늘 별을 목표만큼 모으면 1부터 차례로 찾아와요.
+   - 1 빨강 · 2 주황 · 3 노랑 · 4 초록 · 5 하늘 · 6 보라 · 7 무지개 · 8 자주 · 9 회색 3톤 · 10 흰색+빨간 테두리
+   - 11~99: 십의 자리 블록 묶음(2×5 '10' 블록) + 일의 자리 블록(1~9) 합성
+   - 100: 10×10 큰 정사각형 + 반짝이 */
+var NB_SHAPE={1:[1,1],2:[1,2],3:[1,3],4:[2,2],5:[1,5],6:[2,3],7:[1,7],8:[2,4],9:[3,3]};
+var NB_FILL={1:'#e63946',2:'#f77f00',3:'#fcbf49',4:'#43aa4f',5:'#3aa6e8',6:'#7c5cff',8:'#e5399b'};
+var NB_STROKE={1:'#b91c1c',2:'#c2410c',3:'#ca8a04',4:'#15803d',5:'#0284c7',6:'#5b21b6',8:'#be185d'};
+var NB_RAINBOW=['#e63946','#f77f00','#fcbf49','#43aa4f','#3aa6e8','#5b4bd6','#9b5de5'];
+var NB_GREYS=['#d5dae1','#a3abb6','#707985'];
+var NB_TENS={
+  1:{bg:'#ffffff',ln:'#e63946'},2:{bg:'#fff2e0',ln:'#e07a00'},3:{bg:'#fff7cc',ln:'#c08e00'},
+  4:{bg:'#e9f8ec',ln:'#2f9e44'},5:{bg:'#e3f3fd',ln:'#1c8ad6'},6:{bg:'#ede8ff',ln:'#6d4aff'},
+  7:{bg:'#fde9f5',ln:'#d63384'},8:{bg:'#fbe4f1',ln:'#b02a6a'},9:{bg:'#eef0f3',ln:'#6b7280'}
+};
+var NB_KO1=['','원','투','쓰리','포','파이브','식스','세븐','에이트','나인','텐','일레븐','트웰브','서틴','포틴','피프틴','식스틴','세븐틴','에이틴','나인틴'];
+var NB_TENS_KO={2:'트웬티',3:'써티',4:'포티',5:'피프티',6:'식스티',7:'세븐티',8:'에이티',9:'나이티'};
+var NB_EN1=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+var NB_TENS_EN={2:'twenty',3:'thirty',4:'forty',5:'fifty',6:'sixty',7:'seventy',8:'eighty',9:'ninety'};
+function nbKo(n){
+  if(n===100) return '원 헌드레드';
+  if(n<20) return NB_KO1[n];
+  var t=Math.floor(n/10),o=n%10;
+  return NB_TENS_KO[t]+(o?' '+NB_KO1[o]:'');
+}
+function nbEn(n){
+  if(n===100) return 'One hundred';
+  if(n<20) return NB_EN1[n].charAt(0).toUpperCase()+NB_EN1[n].slice(1);
+  var t=Math.floor(n/10),o=n%10;
+  var w=NB_TENS_EN[t]+(o?'-'+NB_EN1[o]:'');
+  return w.charAt(0).toUpperCase()+w.slice(1);
+}
+var NB_CHARS=[];
+(function(){
+  for(var n=1;n<=100;n++) NB_CHARS.push({n:n,ko:nbKo(n),name:nbKo(n)+' ('+n+')',en:nbEn(n)});
+})();
+function nbChar(n){ return NB_CHARS[Math.max(0,Math.min(99,(parseInt(n,10)||1)-1))]; }
+function nbCellSVG(x,y,fill,stroke,sw){
+  return '<rect x="'+(x+0.7).toFixed(1)+'" y="'+(y+0.7).toFixed(1)+'" width="8.6" height="8.6" rx="2.2" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(sw||1.1)+'"/>';
+}
+function nbFaceSVG(cx,cy,s,ink){
+  ink=ink||'#ffffff';
+  var er=(s*0.85),ex=(s*2.1),ey=(cy-s*0.5);
+  return '<circle cx="'+(cx-ex).toFixed(1)+'" cy="'+ey.toFixed(1)+'" r="'+er.toFixed(2)+'" fill="'+ink+'"/>'+
+    '<circle cx="'+(cx+ex).toFixed(1)+'" cy="'+ey.toFixed(1)+'" r="'+er.toFixed(2)+'" fill="'+ink+'"/>'+
+    '<path d="M'+(cx-s*2.3).toFixed(1)+' '+(cy+s*1.3).toFixed(1)+' Q'+cx.toFixed(1)+' '+(cy+s*3.4).toFixed(1)+' '+(cx+s*2.3).toFixed(1)+' '+(cy+s*1.3).toFixed(1)+'" fill="none" stroke="'+ink+'" stroke-width="'+(s*0.85).toFixed(2)+'" stroke-linecap="round"/>';
+}
+function nbStarSVG(cx,cy,r,fill,stroke){
+  var pts=[];
+  for(var i=0;i<10;i++){
+    var ang=-Math.PI/2+i*Math.PI/5,rr=(i%2===0)?r:r*0.45;
+    pts.push((cx+Math.cos(ang)*rr).toFixed(1)+','+(cy+Math.sin(ang)*rr).toFixed(1));
+  }
+  return '<polygon points="'+pts.join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="0.5" stroke-linejoin="round"/>';
+}
+/* 1~9 일의 자리 블록 캐릭터 (한 덩어리) */
+function nbUnitSVG(u,x0,yBottom){
+  var sh=NB_SHAPE[u],cols=sh[0],rows=sh[1],topY=yBottom-rows*10,out='';
+  for(var r=0;r<rows;r++){
+    for(var c=0;c<cols;c++){
+      var fill,stroke,sw=1.1;
+      if(u===7){ fill=NB_RAINBOW[r%7]; stroke='#1d2433'; sw=0.9; }
+      else if(u===9){ fill=NB_GREYS[r%3]; stroke='#4b5563'; }
+      else { fill=NB_FILL[u]; stroke=NB_STROKE[u]; }
+      out+=nbCellSVG(x0+c*10,topY+r*10,fill,stroke,sw);
+    }
+  }
+  var ink=(u===3)?'#5c4000':((u===9||u===7)?'#1d2433':'#ffffff');
+  var s=Math.min(1.85,Math.max(0.95,Math.min(cols,rows)*0.42+0.55));
+  var cx=x0+cols*5,cy=topY+rows*5+0.6;
+  out+=nbFaceSVG(cx,cy,s,ink);
+  if(u===3) out+='<circle cx="'+(x0+cols*10-2.4).toFixed(1)+'" cy="'+(topY+2.4).toFixed(1)+'" r="1.7" fill="#e63946"/>';
+  if(u===5) out+=nbStarSVG(cx,topY+5,2.5,'#fff3b0','#ca8a04');
+  return {svg:out,cols:cols,rows:rows,topY:topY,cx:cx};
+}
+/* 10 한 묶음(2×5) — 바탕 + 십의 자리 색 테두리, '10' 배지와 얼굴 */
+function nbTenBlockSVG(x0,yTop,accent){
+  var out='',fill=accent.bg,stroke=accent.ln;
+  for(var r=0;r<5;r++) for(var c=0;c<2;c++){
+    out+=nbCellSVG(x0+c*10,yTop+r*10,fill,stroke,(r===0||r===4||c===1)?1.5:1);
+  }
+  out+='<rect x="'+(x0+2.4).toFixed(1)+'" y="'+(yTop+2.6).toFixed(1)+'" width="9.4" height="4.8" rx="2.4" fill="'+stroke+'"/>'+
+    '<text x="'+(x0+7.1).toFixed(1)+'" y="'+(yTop+6.3).toFixed(1)+'" text-anchor="middle" font-size="3.3" font-weight="900" fill="#ffffff">10</text>';
+  out+=nbFaceSVG(x0+10,yTop+31,1.25,'#1d2433');
+  return out;
+}
+var nbSvgCache={};
+function nbSVG(n){
+  n=Math.max(1,Math.min(100,parseInt(n,10)||1));
+  if(nbSvgCache[n]) return nbSvgCache[n];
+  var padX=4,padTop=17,padBot=4;
+  var W,H,body='',badgeColor='#1d2433',label=String(n);
+  if(n===100){
+    W=100;H=100;
+    body='<rect x="0" y="0" width="100" height="100" rx="7" fill="#ffffff" stroke="#e63946" stroke-width="3"/>';
+    var d='';
+    for(var gi=1;gi<10;gi++){ d+='M'+(gi*10)+' 0V100 M0 '+(gi*10)+'H100 '; }
+    body+='<path d="'+d.trim()+'" fill="none" stroke="#f3b4b4" stroke-width="0.7"/>';
+    body+=nbFaceSVG(50,50,3.3,'#1d2433');
+    body+=nbStarSVG(9,9,5,'#facc15','#ca8a04')+nbStarSVG(91,11,4,'#38bdf8','#0284c7')+nbStarSVG(90,90,4.5,'#f472b6','#be185d')+nbStarSVG(10,91,3.6,'#a78bfa','#6d28d9');
+    badgeColor='#e63946';
+  } else if(n===10){
+    W=20;H=50;
+    body=nbTenBlockSVG(0,0,{bg:'#ffffff',ln:'#e63946'});
+    badgeColor='#e63946';
+  } else if(n<10){
+    var sh=NB_SHAPE[n]; W=sh[0]*10; H=sh[1]*10;
+    body=nbUnitSVG(n,0,H).svg;
+    badgeColor=(n===3)?'#c08e00':(n===9?'#6b7280':NB_STROKE[n]);
+  } else {
+    var tens=Math.floor(n/10),ones=n%10;
+    var tensW=tens*20,gap=5;
+    var ush=ones?NB_SHAPE[ones]:null;
+    W=tensW+(ones?gap+ush[0]*10:0);
+    H=Math.max(50,ones?ush[1]*10:0);
+    var accent=NB_TENS[tens];
+    for(var ti=0;ti<tens;ti++) body+=nbTenBlockSVG(ti*20,H-50,accent);
+    if(ones){
+      var ux=tensW+gap,unit=nbUnitSVG(ones,ux,H);
+      body+=unit.svg;
+      var ubY=unit.topY-4.9;
+      if(ubY<-12) ubY=-12;
+      var uCol=(ones===3)?'#c08e00':((ones===9||ones===7)?'#6b7280':(NB_STROKE[ones]||'#6b7280'));
+      body+='<circle cx="'+(ux+ush[0]*5)+'" cy="'+ubY.toFixed(1)+'" r="4.2" fill="#ffffff" stroke="'+uCol+'" stroke-width="1.3"/>'+
+        '<text x="'+(ux+ush[0]*5)+'" y="'+(ubY+1.55).toFixed(1)+'" text-anchor="middle" font-size="4.4" font-weight="900" fill="'+uCol+'">'+ones+'</text>';
+    }
+    badgeColor=accent.ln;
+  }
+  var br=label.length>=3?8:(label.length===2?6.2:5.9);
+  var bf=label.length>=3?5.4:(label.length===2?5.8:6.4);
+  var badge='<circle cx="'+(W/2).toFixed(1)+'" cy="8" r="'+br+'" fill="#ffffff" stroke="'+badgeColor+'" stroke-width="1.6"/>'+
+    '<text x="'+(W/2).toFixed(1)+'" y="'+(8+bf*0.36).toFixed(1)+'" text-anchor="middle" font-size="'+bf+'" font-weight="900" fill="'+badgeColor+'">'+label+'</text>';
+  var svg='<svg class="nb-svg" viewBox="'+(0-padX)+' -2 '+(W+padX*2)+' '+(padTop+H+padBot+2)+'" role="img" aria-label="넘버블럭스 '+n+'">'+
+    '<g transform="translate(0,'+padTop+')">'+body+'</g>'+badge+'</svg>';
+  nbSvgCache[n]=svg;
+  return svg;
+}
 
-/* 하루 1마리 규칙 — 하루 루틴 전체의 70%(최소 5개)만큼 별을 모으면 오늘의 포켓몬 1마리 */
+/* 하루 1명 규칙 — 하루 루틴 전체의 70%(최소 5개)만큼 별을 모으면 오늘의 넘버블럭스 1명 */
 var DEX_MIN_STARS=5;
 var DEX_RATIO=.7;
 
@@ -718,7 +867,7 @@ function validTime(t){return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(t||''));}
 function cleanName(v){v=String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,12);return v||'우리아이';}
 function defaultItems(kind){
   var rows=BASE[kind]||[];
-  return rows.map(function(r,i){return {id:IDP[kind]+(i+1),e:r[0],t:r[1],at:r[2]||''};});
+  return rows.map(function(r,i){return {id:r[3]||(IDP[kind]+(i+1)),e:r[0],t:r[1],at:r[2]||''};});
 }
 function sanitizePrep(raw){
   var src=(raw&&typeof raw==='object')?raw:{};
@@ -772,14 +921,114 @@ function cleanChecks(checks,settings){
   return out;
 }
 
+/* ---------- v2.2.0 새 저녁 기본 항목 합치기 (한 번만, 중복 없이) ---------- */
+function ourItemIndex(arr,id){
+  for(var i=0;i<arr.length;i++) if(arr[i]&&arr[i].id===id) return i;
+  return -1;
+}
+function ourItemIndexByTitle(arr,title){
+  for(var i=0;i<arr.length;i++) if(arr[i]&&arr[i].t===title) return i;
+  return -1;
+}
+function mergeEveningNewDefaults(arr){
+  if(!Array.isArray(arr)) return false;
+  var added=false;
+  if(ourItemIndex(arr,'e9')<0&&ourItemIndexByTitle(arr,'소마셈 1장 풀기')<0){
+    var a={id:'e9',e:'🔢',t:'소마셈 1장 풀기',at:''};
+    var i1=ourItemIndex(arr,'e5');
+    if(i1>=0) arr.splice(i1+1,0,a);
+    else {
+      var i2=ourItemIndex(arr,'e3');
+      if(i2>=0) arr.splice(i2+1,0,a);
+      else { var i3=ourItemIndex(arr,'e6'); if(i3>=0) arr.splice(i3,0,a); else arr.push(a); }
+    }
+    added=true;
+  }
+  if(ourItemIndex(arr,'e10')<0&&ourItemIndexByTitle(arr,'수퍼파닉스 1챕터 하기')<0){
+    var b={id:'e10',e:'🔤',t:'수퍼파닉스 1챕터 하기',at:''};
+    var j1=ourItemIndex(arr,'e9');
+    if(j1>=0) arr.splice(j1+1,0,b);
+    else {
+      var j2=ourItemIndex(arr,'e5');
+      if(j2>=0) arr.splice(j2+1,0,b);
+      else { var j3=ourItemIndex(arr,'e6'); if(j3>=0) arr.splice(j3,0,b); else arr.push(b); }
+    }
+    added=true;
+  }
+  return added;
+}
+
+/* ---------- 유튜브 교육 영상 도우미 ---------- */
+var VID_CATS=['영어','수학','과학','자연','동요','미술','기타'];
+var YT_ID_RE=/^[A-Za-z0-9_-]{11}$/;
+var parentUnlocked=false;   /* 부모 모드: 이 화면 세션 동안만 열려요(저장 안 함) */
+function ytIdFromInput(s){
+  s=String(s||'').trim();
+  if(!s) return '';
+  if(YT_ID_RE.test(s)) return s;
+  try{
+    var u=new URL(s);
+    var host=u.hostname.replace(/^www\./i,'').replace(/^m\./i,'').toLowerCase();
+    if(host==='youtu.be'){ var m=u.pathname.match(/^\/([A-Za-z0-9_-]{11})(?:[/?#]|$)/); if(m) return m[1]; }
+    if(host==='youtube.com'||host==='youtube-nocookie.com'){
+      var v=u.searchParams.get('v'); if(v&&YT_ID_RE.test(v)) return v;
+      var m2=u.pathname.match(/^\/(?:shorts|embed|live|v)\/([A-Za-z0-9_-]{11})/); if(m2) return m2[1];
+    }
+  }catch(e){}
+  var m3=s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);
+  if(m3) return m3[1];
+  return '';
+}
+function ytThumb(id){ return 'https://img.youtube.com/vi/'+id+'/hqdefault.jpg'; }
+function ytEmbed(id){ return 'https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1'; }
+function sanitizeVideo(v){
+  if(!v||typeof v!=='object') return null;
+  var id=String(v.id||'');
+  if(!YT_ID_RE.test(id)) return null;
+  var cat=VID_CATS.indexOf(v.cat)>=0?v.cat:'기타';
+  return {id:id,title:String(v.title==null?'':v.title).replace(/\s+/g,' ').trim().slice(0,80)||'유튜브 영상',
+    cat:cat,memo:String(v.memo==null?'':v.memo).replace(/\s+/g,' ').trim().slice(0,40),at:Number(v.at)||0};
+}
+function videoRewardCondition(){
+  if(state.settings&&state.settings.rewardMode==='evening'){
+    var ek=isWeekend()?'we':'evening';
+    var items=itemsOf(ek);
+    return {mode:'evening',kinds:[ek],done:countOf(ek),total:items.length,met:items.length>0&&countOf(ek)===items.length};
+  }
+  var ks=kindsNow(),done=0,total=0;
+  for(var i=0;i<ks.length;i++){ done+=countOf(ks[i]); total+=itemsOf(ks[i]).length; }
+  return {mode:'all',kinds:ks,done:done,total:total,met:total>0&&done===total};
+}
+function videoRewardUnlocked(){ return videoRewardCondition().met; }
+function videoDoneToday(){ return !!(state.daily&&state.daily.videoDone); }
+function allVideos(){
+  var out=[],seen={},removed=state.removedVideoIds||[];
+  (DEFAULT_VIDEOS||[]).forEach(function(v){
+    if(!v||typeof v!=='object') return;
+    var id=ytIdFromInput(String(v.id||''))||ytIdFromInput(String(v.url||'')||'');
+    if(!id||removed.indexOf(id)>=0||seen[id]) return;
+    var sv=sanitizeVideo({id:id,title:v.title,cat:v.cat,memo:v.memo,at:0});
+    if(!sv) return;
+    seen[id]=1; out.push(sv);
+  });
+  (state.videos||[]).forEach(function(v){
+    if(!v||!v.id||seen[v.id]) return;
+    var sv=sanitizeVideo(v); if(!sv) return;
+    seen[sv.id]=1; out.push(sv);
+  });
+  return out;
+}
+function videoById(id){ var arr=allVideos(); for(var i=0;i<arr.length;i++) if(arr[i].id===id) return arr[i]; return null; }
+
 /* ---------- 상태 ---------- */
 function defaultState(){
   var s={
     v:VERSION,
-    settings:{kidName:'원준이',rewardName:'3,000원 적립',rewardAmount:3000,rewardGoal:20,region:'수원',sound:true,
+    settings:{kidName:'원준이',rewardName:'3,000원 적립',rewardAmount:3000,rewardGoal:20,rewardMode:'all',region:'수원',sound:true,
       startTime:'07:00',departTime:'08:00',eveningTime:'20:00',onboarded:true,prep:sanitizePrep(null)},
-    daily:{date:dateKey(),checks:{},praised:{}},
+    daily:{date:dateKey(),checks:{},praised:{},videoDone:false,videoId:'',videoAt:0},
     history:{},rewards:{base:0,bank:0,ledger:[]},dex:{seen:0,lastUnlockDate:''},
+    videos:[],removedVideoIds:[],
     ui:{tab:'',weekend:null}
   };
   KINDS.forEach(function(k){ s.settings[k]=defaultItems(k); });
@@ -804,8 +1053,15 @@ function loadState(){
   if(validTime(st.eveningTime)) d.settings.eveningTime=st.eveningTime;
   d.settings.onboarded=!!st.onboarded;
   d.settings.prep=sanitizePrep(st.prep);
+  d.settings.rewardMode=(st.rewardMode==='evening')?'evening':'all';
   /* v1.0.1/v1.1.0 저장값 호환: 아침/저녁(주말 포함)만 살리고 점심·놀이는 버려요 */
   KINDS.forEach(function(k){ d.settings[k]=sanitizeItems(k,st[k]); });
+  /* v2.2.0 마이그레이션: 기존 저장값(v2.1 이하)에 저녁 새 기본 항목 2개를 한 번만 합쳐요.
+     이미 있거나 이름이 같으면 건너뛰고, 기존 체크 기록·도감·적립금은 그대로 보존해요. */
+  var storedV=parseInt(raw.v,10)||0;
+  if(storedV<VERSION){
+    if(mergeEveningNewDefaults(d.settings.evening)) MIGRATED=true;
+  }
   if(raw.history&&typeof raw.history==='object'){
     Object.keys(raw.history).forEach(function(k){
       var n=parseInt(raw.history[k],10);
@@ -827,18 +1083,23 @@ function loadState(){
     };
   }).filter(function(x){ return x.amt>0; }):[];
   var dx=(raw.dex&&typeof raw.dex==='object')?raw.dex:{};
-  d.dex.seen=Math.max(0,Math.min(POKES.length,parseInt(dx.seen,10)||0));
+  d.dex.seen=Math.max(0,Math.min(NB_CHARS.length,parseInt(dx.seen,10)||0));
   d.dex.lastUnlockDate=/^\d{4}-\d{2}-\d{2}$/.test(String(dx.lastUnlockDate||''))?String(dx.lastUnlockDate):'';
   var dy=(raw.daily&&typeof raw.daily==='object')?raw.daily:null;
   if(dy&&dy.date===dateKey()){
     d.daily.checks=cleanChecks(dy.checks,d.settings);
     d.daily.praised=(dy.praised&&typeof dy.praised==='object')?dy.praised:{};
+    d.daily.videoDone=!!dy.videoDone;
+    d.daily.videoId=YT_ID_RE.test(String(dy.videoId||''))?String(dy.videoId):'';
+    d.daily.videoAt=Number(dy.videoAt)||0;
   }else if(dy&&/^\d{4}-\d{2}-\d{2}$/.test(String(dy.date))){
     var n2=countKeysObj(dy.checks,d.settings);
     if(n2>0) d.history[dy.date]=n2;
   }
+  d.videos=Array.isArray(raw.videos)?raw.videos.map(sanitizeVideo).filter(Boolean).slice(0,200):[];
+  d.removedVideoIds=Array.isArray(raw.removedVideoIds)?raw.removedVideoIds.filter(function(x){ return YT_ID_RE.test(String(x)); }).slice(-500):[];
   var ui=(raw.ui&&typeof raw.ui==='object')?raw.ui:{};
-  if(KINDS.indexOf(ui.tab)>=0) d.ui.tab=ui.tab;
+  if(KINDS.indexOf(ui.tab)>=0||ui.tab==='video') d.ui.tab=ui.tab;
   if(ui.weekend===true||ui.weekend===false) d.ui.weekend=ui.weekend;
   return d;
 }
@@ -868,15 +1129,15 @@ function totalStamps(){
   }
   return t;
 }
-function dexSeen(){ return Math.max(0,Math.min(POKES.length,parseInt(state.dex.seen,10)||0)); }
+function dexSeen(){ return Math.max(0,Math.min(NB_CHARS.length,parseInt(state.dex.seen,10)||0)); }
 function unlockedCount(){ return dexSeen(); }
-/* 오늘 하루 루틴 전체 항목 수 (평일 6+8=14, 주말 5+7=12) */
+/* 오늘 하루 루틴 전체 항목 수 (평일 6+10=16, 주말 5+7=12) */
 function dexDayTotal(){
   var ks=kindsNow(),t=0;
   for(var i=0;i<ks.length;i++) t+=itemsOf(ks[i]).length;
   return t;
 }
-/* 오늘의 포켓몬 목표 — 하루 루틴의 70%, 최소 5개. 평일 14개면 별 10개, 주말 12개면 9개 */
+/* 오늘의 넘버블럭스 목표 — 하루 루틴의 70%, 최소 5개. 평일 16개면 별 12개, 주말 12개면 9개 */
 function dexDayGoal(){
   var total=dexDayTotal();
   if(total<=0) return DEX_MIN_STARS;
@@ -885,13 +1146,13 @@ function dexDayGoal(){
 }
 function dexMetToday(){ return todayCount()>=dexDayGoal(); }
 function dexUnlockedToday(){ return state.dex.lastUnlockDate===dateKey(); }
-/* 하루에 딱 1마리 — 오늘 목표만큼 별을 모으면 한 마리만 열려요.
-   이미 오늘 한 마리를 만났거나, 체크를 풀었다 다시 눌러도 도감은 줄지 않고 더 열리지도 않아요. */
+/* 하루에 딱 1명 — 오늘 목표만큼 별을 모으면 한 명만 열려요.
+   이미 오늘 한 명을 만났거나, 체크를 풀었다 다시 눌러도 도감은 줄지 않고 더 열리지도 않아요. */
 function syncDex(){
   var before=dexSeen(),out={before:before,after:before,unlocked:false};
   if(state.dex.lastUnlockDate&&!/^\d{4}-\d{2}-\d{2}$/.test(String(state.dex.lastUnlockDate))) state.dex.lastUnlockDate='';
   if(state.dex.seen!==before) state.dex.seen=before;
-  if(before>=POKES.length||dexUnlockedToday()||!dexMetToday()) return out;
+  if(before>=NB_CHARS.length||dexUnlockedToday()||!dexMetToday()) return out;
   state.dex.seen=before+1;
   state.dex.lastUnlockDate=dateKey();
   out.after=before+1; out.unlocked=true;
@@ -900,14 +1161,14 @@ function syncDex(){
 /* 도감 카드·시트에 쓰는 오늘의 안내 문구 */
 function dexNoteHTML(){
   var un=dexSeen();
-  if(un>=POKES.length) return '도감 <b>100마리</b>를 모두 채웠어요! 🎉';
+  if(un>=NB_CHARS.length) return '넘버블럭스 도감 <b>100명</b>을 모두 채웠어요! 🎉';
   if(dexUnlockedToday()){
-    var got=POKES[un-1];
-    return '오늘의 포켓몬 <b>'+(got?esc(got.n):'')+'</b>'+(got?josa(got.n,'을','를'):'')+' 만났어요! 내일 새로운 포켓몬을 만나요 ✨';
+    var got=NB_CHARS[un-1];
+    return '오늘의 넘버블럭스 <b>'+(got?esc(got.name):'')+'</b>'+(got?josa(got.ko,'을','를'):'')+' 만났어요! 내일 새로운 친구를 만나요 ✨';
   }
-  var goal=dexDayGoal(),today=todayCount(),left=Math.max(0,goal-today),nxt=POKES[un];
-  var nm=nxt?nxt.n:'새 포켓몬';
-  return '오늘 별 <b>'+left+'개</b> 더 모으면 새 포켓몬 <b>'+esc(nm)+'</b>'+josa(nm,'을','를')+' 만나요<br>오늘 목표는 별 '+goal+'개 (지금 '+today+'개)';
+  var goal=dexDayGoal(),today=todayCount(),left=Math.max(0,goal-today),nxt=NB_CHARS[un];
+  var nm=nxt?nxt.ko:'새 친구';
+  return '오늘 별 <b>'+left+'개</b> 더 모으면 새 넘버블럭스 <b>'+esc(nxt?nxt.name:nm)+'</b>'+(nxt?josa(nxt.ko,'을','를'):'을')+' 만나요<br>오늘 목표는 별 '+goal+'개 (지금 '+today+'개)';
 }
 function isComplete(kind){ var items=itemsOf(kind); return items.length>0&&countOf(kind)===items.length; }
 function isWeekend(){
@@ -917,7 +1178,7 @@ function isWeekend(){
   return d===0||d===6;
 }
 function kindsNow(){ return isWeekend()?WEEKEND:WEEKDAY; }
-function currentTab(){ var ks=kindsNow(); return ks.indexOf(state.ui.tab)>=0?state.ui.tab:ks[0]; }
+function currentTab(){ if(state.ui.tab==='video') return 'video'; var ks=kindsNow(); return ks.indexOf(state.ui.tab)>=0?state.ui.tab:ks[0]; }
 function nextItem(kind){
   var items=itemsOf(kind);
   for(var i=0;i<items.length;i++) if(!state.daily.checks[kind+':'+items[i].id]) return items[i];
@@ -926,46 +1187,52 @@ function nextItem(kind){
 function sinceClaim(){ return Math.max(0,totalStamps()-(state.rewards.base||0)); }
 function accOf(k){ return DEFS[k].acc; }
 function softOf(k){ return DEFS[k].soft; }
-function dexNo(i){ return '#'+pad3(i+1); }
+function dexNo(i){ return '#'+(i+1); }
 
-/* ---------- 포켓몬 그림 ---------- */
-function pokeArtUrl(id){ return 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+id+'.png'; }
-function pokeImg(c){
-  return '<img src="'+pokeArtUrl(c.id)+'" alt="'+esc(c.n)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add(\'has-img\')" onerror="this.remove()">';
-}
+/* ---------- 넘버블럭스 그림 · 아이콘 ---------- */
 function friendArt(c){
   if(!c) return '';
-  return '<span class="pk"><span class="pk-emo" aria-hidden="true">'+esc(c.e)+'</span>'+pokeImg(c)+'</span>';
+  return '<span class="nb-wrap">'+nbSVG(c.n)+'</span>';
 }
-function dailyPoke(){
+function dailyNB(){
   var d=new Date();
-  var i=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%POKES.length;
-  return POKES[i];
+  var i=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%NB_CHARS.length;
+  return NB_CHARS[i];
 }
-function ballSVG(size){
-  var s=size||24;
-  return '<svg class="ball" viewBox="0 0 40 40" width="'+s+'" height="'+s+'" aria-hidden="true">'+
-    '<circle cx="20" cy="20" r="17.6" fill="#fff" stroke="#1d2433" stroke-width="2.8"/>'+
-    '<path d="M2.4 20 A17.6 17.6 0 0 1 37.6 20 Z" fill="#ee1515"/>'+
-    '<rect x="2.4" y="17.7" width="35.2" height="4.6" fill="#1d2433"/>'+
-    '<circle cx="20" cy="20" r="6.6" fill="#fff" stroke="#1d2433" stroke-width="2.6"/>'+
-    '<circle cx="20" cy="20" r="2.4" fill="#fff"/></svg>';
+function nbMarkSVG(size){
+  var z=size||26,f="font-family:Pretendard,'Apple SD Gothic Neo',sans-serif";
+  return '<svg viewBox="0 0 44 44" width="'+z+'" height="'+z+'" aria-hidden="true">'+
+    '<rect x="2" y="2" width="19" height="19" rx="6" fill="#e63946"/>'+
+    '<rect x="23" y="2" width="19" height="19" rx="6" fill="#f77f00"/>'+
+    '<rect x="2" y="23" width="19" height="19" rx="6" fill="#43aa4f"/>'+
+    '<rect x="23" y="23" width="19" height="19" rx="6" fill="#3aa6e8"/>'+
+    '<text x="11.5" y="16.2" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" '+f+'>1</text>'+
+    '<text x="32.5" y="16.2" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" '+f+'>2</text>'+
+    '<text x="11.5" y="37.2" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" '+f+'>3</text>'+
+    '<text x="32.5" y="37.2" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" '+f+'>4</text>'+
+    '</svg>';
+}
+function nbCheckSVG(size){
+  var z=size||30;
+  return '<svg class="ic-block" viewBox="0 0 40 40" width="'+z+'" height="'+z+'" aria-hidden="true">'+
+    '<rect x="4" y="4" width="32" height="32" rx="9" fill="#ffffff" stroke="#e63946" stroke-width="3"/>'+
+    '<circle cx="14.5" cy="16" r="2.6" fill="#1d2433"/><circle cx="25.5" cy="16" r="2.6" fill="#1d2433"/>'+
+    '<path d="M13.5 23.5 Q20 29 26.5 23.5" fill="none" stroke="#1d2433" stroke-width="2.8" stroke-linecap="round"/></svg>';
 }
 function deckTopHTML(un,total,closeBtn){
   return '<div class="dex-top">'+
-    '<span class="dex-lens" aria-hidden="true"></span>'+
-    '<span class="dex-leds" aria-hidden="true"><i class="led r"></i><i class="led y"></i><i class="led g"></i></span>'+
-    '<span class="dex-title">POKÉDEX</span>'+
+    '<span class="nb-dots" aria-hidden="true"><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i></span>'+
+    '<span class="dex-title">NUMBERBLOCKS 1–100</span>'+
     '<span class="dex-count">'+un+'/'+total+'</span>'+
     (closeBtn?'<button class="x dex-x" data-close aria-label="닫기">✕</button>':'')+
     '</div>';
 }
 function applyTheme(){
-  document.documentElement.setAttribute('data-theme','poke');
+  document.documentElement.setAttribute('data-theme','numberblocks');
   var m=document.getElementById('brandMark');
-  if(m) m.innerHTML=ballSVG(26);
+  if(m) m.innerHTML=nbMarkSVG(28);
   var mt=document.querySelector('meta[name="theme-color"]');
-  if(mt) mt.setAttribute('content','#fff5f4');
+  if(mt) mt.setAttribute('content','#fff8f0');
 }
 function prepDayKey(d){
   var n=(d||new Date()).getDay();
@@ -986,6 +1253,7 @@ function minutesNow(){ var d=new Date(); return d.getHours()*60+d.getMinutes()+d
 function parseHM(t){ var p=String(t||'').split(':'); return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0); }
 function countdownText(){
   var k=currentTab(),cur=minutesNow();
+  if(k==='video') return '';
   if(k==='evening'||k==='we'){
     var e=state.settings.eveningTime;
     if(!validTime(e)) return '';
@@ -1040,7 +1308,7 @@ function buildTicks(){
   }
 }
 
-/* ---------- 큰 몬스터볼 벽시계 ---------- */
+/* ---------- 큰 넘버블럭스 시계 ---------- */
 function koreanTime(d){
   d=d||new Date();
   var h=d.getHours(),m=d.getMinutes();
@@ -1049,47 +1317,51 @@ function koreanTime(d){
   return '지금은 '+ap+' '+h12+'시 '+(m===0?'정각':m+'분')+'이에요';
 }
 function bigClockHTML(){
-  var i,j,a,r1,r2,x1,y1,x2,y2,ticks='',hours='',mins='';
+  var i,j,a,r1,r2,x1,y1,x2,y2,ticks='',hours='',mins='',arcs='';
+  var ring=['#e63946','#f77f00','#fcbf49','#43aa4f','#3aa6e8','#7c5cff'];
+  for(i=0;i<6;i++){
+    var a0=(i*60-90)*Math.PI/180,a1=((i+1)*60-90)*Math.PI/180;
+    var ax0=100+Math.cos(a0)*88,ay0=100+Math.sin(a0)*88,ax1=100+Math.cos(a1)*88,ay1=100+Math.sin(a1)*88;
+    arcs+='<path d="M'+ax0.toFixed(1)+' '+ay0.toFixed(1)+' A88 88 0 0 1 '+ax1.toFixed(1)+' '+ay1.toFixed(1)+'" fill="none" stroke="'+ring[i]+'" stroke-width="9"/>';
+  }
   for(i=0;i<60;i++){
     a=i*6*Math.PI/180;
     var major=(i%5===0);
-    r1=major?70.5:74; r2=78.5;
+    r1=major?70:74.5; r2=79;
     x1=100+Math.sin(a)*r1; y1=100-Math.cos(a)*r1;
     x2=100+Math.sin(a)*r2; y2=100-Math.cos(a)*r2;
-    ticks+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(major?'#e8332a':'rgba(29,36,51,.24)')+'" stroke-width="'+(major?3.2:1.3)+'" stroke-linecap="round"/>';
+    ticks+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(major?'#1d2433':'rgba(29,36,51,.24)')+'" stroke-width="'+(major?2.6:1.1)+'" stroke-linecap="round"/>';
   }
   for(j=1;j<=12;j++){
-    var ha=j*30*Math.PI/180,hr=50;
+    var ha=j*30*Math.PI/180,hr=48;
     var hx=100+Math.sin(ha)*hr,hy=100-Math.cos(ha)*hr;
-    hours+='<circle cx="'+hx.toFixed(1)+'" cy="'+hy.toFixed(1)+'" r="11" fill="#ffcb05" stroke="#e0a800" stroke-width="1.8"/>'+
-      '<text class="bc-hournum" x="'+hx.toFixed(1)+'" y="'+(hy+4.4).toFixed(1)+'" text-anchor="middle">'+j+'</text>';
+    var col=ring[(j-1)%6];
+    var ink=(j%6===3)?'#5c4000':'#ffffff';
+    hours+='<rect x="'+(hx-9.5).toFixed(1)+'" y="'+(hy-9.5).toFixed(1)+'" width="19" height="19" rx="6" fill="'+col+'" stroke="#1d2433" stroke-width="1.5"/>'+
+      '<text class="bc-hournum" x="'+hx.toFixed(1)+'" y="'+(hy+3.9).toFixed(1)+'" text-anchor="middle" fill="'+ink+'">'+j+'</text>';
   }
   for(i=5;i<=60;i+=5){
-    var ma=i*6*Math.PI/180,mr=67;
-    var mx=100+Math.sin(ma)*mr,my=100-Math.cos(ma)*mr+3;
+    var ma=i*6*Math.PI/180,mr=65;
+    var mx=100+Math.sin(ma)*mr,my=100-Math.cos(ma)*mr+2.8;
     mins+='<text class="bc-minnum" x="'+mx.toFixed(1)+'" y="'+my.toFixed(1)+'" text-anchor="middle">'+i+'</text>';
   }
-  return '<svg class="bc-svg" viewBox="0 0 200 200" role="img" aria-label="몬스터볼 모양 벽시계">'+
-    '<circle cx="100" cy="100" r="97.5" fill="#ffffff"/>'+
-    '<path d="M2.5 100A97.5 97.5 0 0 1 197.5 100Z" fill="#ee1515"/>'+
-    '<path d="M2.5 100A97.5 97.5 0 0 0 197.5 100Z" fill="#ffffff"/>'+
-    '<circle cx="100" cy="100" r="97.5" fill="none" stroke="#1d2433" stroke-width="5"/>'+
-    '<rect x="-0.5" y="93.5" width="30" height="13" fill="#1d2433"/>'+
-    '<rect x="170.5" y="93.5" width="30" height="13" fill="#1d2433"/>'+
-    '<circle cx="100" cy="100" r="80" fill="#fffdf8" stroke="#1d2433" stroke-width="3.6"/>'+
+  return '<svg class="bc-svg" viewBox="0 0 200 200" role="img" aria-label="넘버블럭스 시계">'+
+    '<circle cx="100" cy="100" r="97.5" fill="#ffffff" stroke="#1d2433" stroke-width="3"/>'+
+    arcs+
+    '<circle cx="100" cy="100" r="82" fill="#fffdf8"/>'+
     ticks+mins+hours+
-    '<circle cx="100" cy="100" r="15" fill="none" stroke="#ffcb05" stroke-width="4"/>'+
-    '<line id="bcHour" class="an-hand" x1="100" y1="100" x2="100" y2="58" stroke="#1d2433" stroke-width="9.5" stroke-linecap="round"/>'+
-    '<line id="bcMin" class="an-hand" x1="100" y1="100" x2="100" y2="34" stroke="#ee1515" stroke-width="6" stroke-linecap="round"/>'+
-    '<circle cx="100" cy="100" r="8" fill="#ffffff" stroke="#1d2433" stroke-width="3"/>'+
-    '<circle cx="100" cy="100" r="2.6" fill="#1d2433"/>'+
+    '<line id="bcHour" class="an-hand" x1="100" y1="100" x2="100" y2="64" stroke="#1d2433" stroke-width="9" stroke-linecap="round"/>'+
+    '<line id="bcMin" class="an-hand" x1="100" y1="100" x2="100" y2="46" stroke="#e63946" stroke-width="5.5" stroke-linecap="round"/>'+
+    '<circle cx="100" cy="100" r="13" fill="#fcbf49" stroke="#1d2433" stroke-width="2.8"/>'+
+    '<circle cx="95.5" cy="98" r="1.8" fill="#1d2433"/><circle cx="104.5" cy="98" r="1.8" fill="#1d2433"/>'+
+    '<path d="M95.5 103 Q100 106.5 104.5 103" fill="none" stroke="#1d2433" stroke-width="2" stroke-linecap="round"/>'+
     '</svg>';
 }
 function openClock(){
   openSheet('<div class="sheet-head"><h2>🕐 지금 몇 시예요?</h2><button class="x" data-close aria-label="닫기">✕</button></div>'+
     '<div class="bc-wrap">'+bigClockHTML()+
     '<p class="bc-sent" id="bcSent">'+esc(koreanTime(new Date()))+'</p>'+
-    '<p class="bc-sub">짧은바늘은 <b>시</b>, 긴바늘은 <b>분</b>을 가리켜요.<br>바깥 숫자 <b>5</b>는 5분, <b>30</b>은 30분이에요.<br>몬스터볼 가운데 단추가 시계의 중심이에요.</p>'+
+    '<p class="bc-sub">짧은바늘은 <b>시</b>, 긴바늘은 <b>분</b>을 가리켜요.<br>바깥 숫자 <b>5</b>는 5분, <b>30</b>은 30분이에요.<br>가운데 노란 블록이 시계의 중심이에요.</p>'+
     '<div class="sheet-actions" style="justify-content:center;margin-top:4px"><button class="btn ghost" data-close>닫기</button><button class="btn primary" id="bcSay">🔊 읽어 주기</button></div>'+
     '</div>');
   var say=document.getElementById('bcSay');
@@ -1139,6 +1411,11 @@ function renderHeader(){
   document.title=state.settings.kidName==='우리아이'?'아이 루틴 대시보드':state.settings.kidName+' 루틴 대시보드';
   updateClock();
 }
+function videoTabCountText(){
+  if(videoDoneToday()) return '✅';
+  return videoRewardUnlocked()?'1':'🔒';
+}
+function rewardCardClass(){ return (videoRewardUnlocked()&&!videoDoneToday())?' reward-ready':''; }
 function renderTabs(){
   var ks=kindsNow(),cur=currentTab(),html='';
   ks.forEach(function(k){
@@ -1147,6 +1424,9 @@ function renderTabs(){
       '<span class="tab-emoji" aria-hidden="true">'+d.emoji+'</span><span>'+d.tab+'</span>'+
       '<span class="tab-count">'+c+'/'+n+'</span></button>';
   });
+  html+='<button class="tab tab-video'+(cur==='video'?' on':'')+'" data-tab="video" style="--acc:#0284c7" aria-pressed="'+(cur==='video')+'">'+
+    '<span class="tab-emoji" aria-hidden="true">📺</span><span>영상</span>'+
+    '<span class="tab-count">'+videoTabCountText()+'</span></button>';
   var forced=state.ui.weekend!==null;
   html+='<button class="mode-chip'+(forced?' forced':'')+'" id="modeChip" title="주말/평일 화면 바꾸기">'+
     (isWeekend()?'🏫 평일 보기':'🏖️ 주말 보기')+(forced?' · 고정':'')+'</button>';
@@ -1178,19 +1458,19 @@ function weekHTML(){
   }).join('');
 }
 function dexMiniSlot(i,un){
-  var c=POKES[i],on=i<un;
+  var c=NB_CHARS[i],on=i<un;
   return '<div class="dc '+(on?'on':'locked')+'">'+
     '<span class="dc-no">'+dexNo(i)+'</span>'+
     friendArt(c)+
-    (on?'':'<span class="dc-lock">'+ballSVG(13)+'</span>')+
+    (on?'':'<span class="dc-lock" aria-hidden="true">🔒</span>')+
     '</div>';
 }
 function dexCardHTML(){
   var un=unlockedCount();
   var slots='';
-  for(var i=0;i<10&&i<POKES.length;i++) slots+=dexMiniSlot(i,un);
-  var pct=Math.round(un/POKES.length*100);
-  return '<div class="dex">'+deckTopHTML(un,POKES.length,false)+
+  for(var i=0;i<10&&i<NB_CHARS.length;i++) slots+=dexMiniSlot(i,un);
+  var pct=Math.round(un/NB_CHARS.length*100);
+  return '<div class="dex">'+deckTopHTML(un,NB_CHARS.length,false)+
     '<div class="dex-body">'+
       '<div class="dex-mini">'+slots+'</div>'+
       '<div class="dex-bar-wrap"><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
@@ -1199,17 +1479,27 @@ function dexCardHTML(){
     '</div></div>';
 }
 function rewardCardHTML(){
-  var since=sinceClaim(),goal=state.settings.rewardGoal,ready=since>=goal;
-  var pct=Math.min(100,Math.round(since/goal*100));
-  var amt=state.settings.rewardAmount||3000;
-  var bank=Math.max(0,parseInt(state.rewards.bank,10)||0);
-  return '<div class="card-head"><h2>🎁 보상 목표</h2><span class="pill">'+since+'/'+goal+'</span></div>'+
-    '<div class="reward-name">“'+esc(state.settings.rewardName)+'”</div>'+
-    '<div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div>'+
-    '<p class="reward-sub">'+(ready?'목표를 채웠어요! 아래 버튼을 누르면 <b>'+won(amt)+'원</b>이 적립돼요 🎉':'별 <b>'+(goal-since)+'개</b> 더 모으면 <b>'+won(amt)+'원</b>을 적립할 수 있어요')+'</p>'+
-    (ready?'<button class="btn-claim" data-act="claim">🎁 '+won(amt)+'원 적립하기</button>':'')+
-    '<div class="bank-row"><span>🏦 모아 둔 적립금</span><b>'+won(bank)+'원</b></div>'+
-    '<button class="link-btn" data-act="bank">적립금 쓰기·내역 보기 →</button>';
+  var rc=videoRewardCondition(),left=Math.max(0,rc.total-rc.done),done=videoDoneToday();
+  var pct=rc.total?Math.round(rc.done/rc.total*100):0;
+  var cond=rc.mode==='evening'?'저녁 루틴만':'오늘 루틴 전체';
+  var who=rc.mode==='evening'?'저녁 루틴을':'오늘 루틴을';
+  var h='<div class="card-head"><h2>🎬 오늘의 보상</h2><span class="pill">'+rc.done+'/'+rc.total+'</span></div>';
+  if(!rc.met){
+    h+='<div class="reward-name">오늘 루틴을 다 끝내면 <b>영상 1개</b> 보기!</div>'+
+      '<div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div>'+
+      '<p class="reward-sub">아직 <b>'+left+'개</b> 남았어요! 다 끝내면 영상 1개 볼 수 있어요</p>'+
+      '<p class="hint" style="margin-top:5px">보상 조건: '+cond+'</p>';
+  } else if(!done){
+    h+='<div class="reward-name">🎬 오늘의 영상 1개 보기 열림!</div>'+
+      '<p class="reward-sub">'+who+' 모두 끝냈어요! 정말 잘했어요 🎉<br>영상을 하나 골라 보자!</p>'+
+      '<button class="btn-claim" data-act="goVideo">📺 영상 보러 가기</button>';
+  } else {
+    h+='<div class="reward-name">✅ 오늘의 영상 1개 완료!</div>'+
+      '<p class="reward-sub">오늘 몫은 다 봤어요. 내일 또 볼 수 있어요 🎬</p>'+
+      '<button class="btn-claim" data-act="goVideo" style="background:linear-gradient(120deg,#38bdf8,#0284c7);box-shadow:0 8px 20px rgba(2,132,199,.25)">📺 영상 탭 보기</button>';
+  }
+  h+='<p class="hint" style="margin-top:8px">보상 조건은 ⚙️ 설정·수정에서 바꿀 수 있어요.</p>';
+  return h;
 }
 function weatherShell(inner){
   return '<div class="card-head"><h2>🌤️ 오늘 날씨</h2><button class="link-btn" data-act="weather" style="margin:0">새로고침</button></div>'+inner;
@@ -1240,17 +1530,23 @@ function prepCardHTML(){
     '<p class="note">'+esc(p.name)+'요일에 챙길 것을 보여 줘요. 요일마다 설정에서 고칠 수 있어요.</p></section>';
 }
 function nextCardHTML(){
-  var k=currentTab(),nx=nextItem(k);
+  var k=currentTab(); if(k==='video') return '';
+  var nx=nextItem(k);
   if(nx){
     return '<section class="next-card"><span class="next-emoji" aria-hidden="true">'+esc(nx.e)+'</span><div class="next-body"><div class="next-tag">다음 할 일</div><div class="next-title">'+esc(nx.t)+'</div>'+(nx.at?'<div class="next-time">⏰ '+esc(nx.at)+'</div>':'')+'</div></section>';
   }
-  var total=todayCount(),goal=state.settings.rewardGoal,since=sinceClaim(),left=Math.max(0,goal-since);
+  var rc=videoRewardCondition(),done=videoDoneToday();
+  var sub;
+  if(rc.met) sub=done?'✅ 오늘의 영상 1개 완료! 내일 또 볼 수 있어요':'🎬 영상 1개를 볼 수 있어요! 영상 탭에서 골라 보자';
+  else sub='아직 '+Math.max(0,rc.total-rc.done)+'개 남았어요! 다 끝내면 영상 1개 볼 수 있어요';
   return '<section class="next-card"><span class="next-emoji" aria-hidden="true">🎉</span><div class="next-body"><div class="next-tag">오늘 루틴 완료</div>'+
-    '<div class="next-title">오늘 별 '+total+'개를 모았어요!</div>'+
-    '<div class="next-time">'+(left>0?'다음 보상까지 '+left+'개 남았어요':'보상을 받을 수 있어요 🎁')+'</div></div></section>';
+    '<div class="next-title">'+esc(DEFS[k].title)+'을 다 끝냈어요!</div>'+
+    '<div class="next-time">'+sub+'</div></div></section>';
 }
 function renderPanel(){
-  var k=currentTab(),d=DEFS[k],items=itemsOf(k),done=countOf(k),total=items.length;
+  var k=currentTab();
+  if(k==='video'){ renderVideoPanel(); return; }
+  var d=DEFS[k],items=itemsOf(k),done=countOf(k),total=items.length;
   var pct=total?Math.round(done/total*100):0;
   var main=document.getElementById('main'); if(!main) return;
 
@@ -1259,17 +1555,17 @@ function renderPanel(){
     return '<button class="item'+(on?' done':'')+'" data-kind="'+k+'" data-id="'+esc(it.id)+'" aria-pressed="'+on+'">'+
       '<span class="item-emoji" aria-hidden="true">'+esc(it.e)+'</span>'+
       '<span class="item-body"><span class="item-label">'+esc(it.t)+'</span>'+(it.at?'<span class="item-at">⏰ '+esc(it.at)+'</span>':'')+'</span>'+
-      '<span class="item-check" aria-hidden="true"><span class="ic">'+ballSVG(30)+'<span class="ic-star">⭐</span></span></span></button>';
+      '<span class="item-check" aria-hidden="true"><span class="ic">'+nbCheckSVG(30)+'<span class="ic-star">⭐</span></span></span></button>';
   }).join('');
 
   var nextHTML=nextCardHTML();
   var prepHTML=isWeekend()?'':prepCardHTML();
-  var face=dailyPoke();
+  var face=dailyNB();
   var heroFace=friendArt(face);
 
   main.innerHTML='<section class="panel" style="--acc:'+accOf(k)+';--tint:'+softOf(k)+'">'+
     '<div class="hero">'+
-      '<div class="hero-left"><div class="hero-emoji" aria-hidden="true" title="오늘의 포켓몬 '+esc(face.n)+'">'+heroFace+'</div>'+
+      '<div class="hero-left"><div class="hero-emoji" aria-hidden="true" title="오늘의 넘버블럭스 '+esc(face.name)+'">'+heroFace+'</div>'+
         '<div><h1 class="hero-title">'+heroTitle(k)+'</h1>'+
         '<p class="hero-sub">'+esc(d.sub)+'</p>'+
         '<span class="cd-chip" id="cdChip" style="display:none"></span></div></div>'+
@@ -1281,13 +1577,13 @@ function renderPanel(){
         '<section class="card">'+
           '<div class="card-head"><h2>'+d.emoji+' '+esc(d.title)+'</h2><span class="pill" id="cnt-'+k+'">'+done+'/'+total+'</span></div>'+
           '<div class="list" id="list">'+listHTML+'</div>'+
-          '<p class="note" id="listNote">'+(total&&done===total?'🎉 모두 끝냈어요! 정말 잘했어요.':'몬스터볼을 눌러 <b>별</b>을 모아 보세요.')+'</p>'+
+          '<p class="note" id="listNote">'+(total&&done===total?'🎉 모두 끝냈어요! 정말 잘했어요.':'넘버블럭스를 눌러 <b>별</b>을 모아 보세요.')+'</p>'+
         '</section>'+nextHTML+prepHTML+
       '</div>'+
       '<aside class="col-side">'+
         '<section class="card" id="cardStamps">'+stampsCardHTML()+'</section>'+
         '<section class="card" id="cardDex">'+dexCardHTML()+'</section>'+
-        '<section class="card" id="cardReward">'+rewardCardHTML()+'</section>'+
+        '<section class="card'+rewardCardClass()+'" id="cardReward">'+rewardCardHTML()+'</section>'+
         '<section class="card" id="cardWeather">'+weatherShell('<div class="weather"><div class="w-emoji">🌤️</div><div><div class="w-temp">--°</div><div class="w-desc">날씨를 불러오는 중…</div></div></div>')+'</section>'+
         '<section class="card"><div class="card-head"><h2>💛 오늘의 한마디</h2></div>'+
           '<p class="praise-text">“'+esc(praiseOfDay())+'”</p>'+
@@ -1308,16 +1604,20 @@ function renderNext(){
   var tmp=document.createElement('div');
   tmp.innerHTML=nextCardHTML();
   var card=tmp.firstElementChild;
+  if(!card) return;
   el.className=card.className;
   el.innerHTML=card.innerHTML;
 }
 function renderSideCards(){
   var s=document.getElementById('cardStamps'); if(s) s.innerHTML=stampsCardHTML();
   var d=document.getElementById('cardDex'); if(d) d.innerHTML=dexCardHTML();
-  var r=document.getElementById('cardReward'); if(r) r.innerHTML=rewardCardHTML();
+  var r=document.getElementById('cardReward');
+  if(r){ r.innerHTML=rewardCardHTML(); r.className='card'+rewardCardClass(); }
 }
 function updateNumbers(){
-  var k=currentTab(),done=countOf(k),total=itemsOf(k).length;
+  var k=currentTab();
+  if(k==='video'){ renderTabs(); renderPanel(); return; }
+  var done=countOf(k),total=itemsOf(k).length;
   var pct=total?Math.round(done/total*100):0;
   var c=document.getElementById('cnt-'+k); if(c) c.textContent=done+'/'+total;
   var rp=document.getElementById('ringPct'); if(rp) rp.textContent=pct+'%';
@@ -1325,15 +1625,315 @@ function updateNumbers(){
   var ring=document.getElementById('ring');
   if(ring) ring.style.background='conic-gradient('+accOf(k)+' '+(pct*3.6)+'deg, rgba(29,36,51,.08) '+(pct*3.6)+'deg)';
   var note=document.getElementById('listNote');
-  if(note) note.innerHTML=(total&&done===total)?'🎉 모두 끝냈어요! 정말 잘했어요.':'몬스터볼을 눌러 <b>별</b>을 모아 보세요.';
+  if(note) note.innerHTML=(total&&done===total)?'🎉 모두 끝냈어요! 정말 잘했어요.':'넘버블럭스를 눌러 <b>별</b>을 모아 보세요.';
   [].forEach.call(document.querySelectorAll('.tab'),function(b){
-    var kk=b.dataset.tab; if(KINDS.indexOf(kk)<0) return;
+    var kk=b.dataset.tab;
     var el=b.querySelector('.tab-count');
+    if(kk==='video'){ if(el) el.textContent=videoTabCountText(); return; }
+    if(KINDS.indexOf(kk)<0) return;
     if(el) el.textContent=countOf(kk)+'/'+itemsOf(kk).length;
   });
   updateClock();
   renderNext();
   renderSideCards();
+}
+
+/* ---------- 📺 영상 탭 · 부모 관리 ---------- */
+function videoCardHTML(v,i,unlocked,done,vids){
+  var locked=!parentUnlocked&&(!unlocked||done);
+  var badge=locked?(!unlocked?'🔒':'✅'):'▶';
+  var lockMsg=!unlocked?'루틴을 다 끝내면 열려요':(done?'오늘은 이미 봤어요':'');
+  return '<div class="v-card'+(locked?' locked':'')+'" data-vid-card="'+v.id+'">'+
+    '<button class="v-open" data-vid="'+v.id+'" aria-label="'+esc(v.title)+' 영상 보기">'+
+      '<span class="v-thumb"><img src="'+ytThumb(v.id)+'" alt="" loading="lazy">'+
+      '<span class="v-cat">'+esc(v.cat)+'</span><span class="v-play" aria-hidden="true">'+badge+'</span></span>'+
+      '<span class="v-info"><span class="v-title">'+esc(v.title)+'</span>'+
+      (v.memo?'<span class="v-memo">'+esc(v.memo)+'</span>':'')+
+      '<span class="v-lock">'+(locked?esc(lockMsg):'')+'</span></span>'+
+    '</button>'+
+    (parentUnlocked?'<div class="v-acts">'+
+      '<button class="v-act" data-vmove="up" data-id="'+v.id+'" aria-label="위로" title="위로"'+(i===0?' disabled':'')+'>▲</button>'+
+      '<button class="v-act" data-vmove="down" data-id="'+v.id+'" aria-label="아래로" title="아래로"'+(i===vids.length-1?' disabled':'')+'>▼</button>'+
+      '<button class="v-act del" data-vdel="'+v.id+'" aria-label="삭제" title="삭제">🗑️</button></div>':'')+
+  '</div>';
+}
+function parentCardHTML(){
+  if(!parentUnlocked){
+    return '<section class="card" id="cardParent"><div class="card-head"><h2>👩‍👦 부모님 관리</h2><span class="pill">잠김</span></div>'+
+      '<p class="note">영상 추가·삭제·초기화는 부모님만 할 수 있어요. 간단한 계산을 맞히면 이 화면을 켜 둔 동안 계속 편하게 관리할 수 있어요.</p>'+
+      '<button class="btn ghost" data-vact="parent" style="width:100%;margin-top:10px">🔓 부모 모드 열기 (간단한 계산)</button></section>';
+  }
+  return '<section class="card" id="cardParent"><div class="card-head"><h2>👩‍👦 부모님 관리</h2><span class="pill" style="background:#dcfce7">🔓 열림</span></div>'+
+    '<p class="note">영상 탭을 켜 둔 동안 부모 모드가 유지돼요. 다른 탭으로 가면 다시 잠겨요.</p>'+
+    '<div class="parent-btns">'+
+      '<button class="btn primary" data-vact="add">➕ 영상 추가</button>'+
+      '<button class="btn ghost" data-vact="export">📤 내보내기</button>'+
+      '<button class="btn ghost" data-vact="import">📥 가져오기</button>'+
+      '<button class="btn ghost" data-vact="resetToday">🔄 오늘 시청 초기화</button>'+
+      '<button class="btn ghost" data-vact="lock">🔒 잠그기</button>'+
+    '</div></section>';
+}
+function renderVideoPanel(){
+  var main=document.getElementById('main'); if(!main) return;
+  var rc=videoRewardCondition(),left=Math.max(0,rc.total-rc.done),unlocked=rc.met,done=videoDoneToday();
+  var vids=allVideos();
+  var pct=rc.total?Math.round(rc.done/rc.total*100):0;
+  var cond=rc.mode==='evening'?'저녁 루틴만':'오늘 루틴 전체';
+  var heroSub=unlocked?(done?'오늘의 영상 1개를 봤어요. 내일 또 만나요!':'오늘의 영상 1개를 볼 수 있어요. 영상을 하나만 고르자!'):
+    (rc.mode==='evening'?'저녁 루틴을 다 끝내면 영상 1개를 볼 수 있어요':'오늘 루틴을 다 끝내면 영상 1개를 볼 수 있어요');
+  var heroChip=unlocked?(done?'✅ 오늘의 영상 완료':'🎬 오늘의 영상 1개 열림'):('🔒 아직 '+left+'개 남았어요');
+  var vlist='';
+  if(!vids.length){
+    vlist='<div class="v-empty"><div class="v-empty-emoji" aria-hidden="true">📺</div>'+
+      '<p class="v-empty-title">아직 등록된 교육 영상이 없어요.</p>'+
+      '<p class="v-empty-desc">아래 <b>+ 영상 추가</b>에서 유튜브 링크를 붙여 넣어 원준이에게 보여줄 영상만 골라 담아 보세요!</p>'+
+      '<button class="btn primary" data-vact="'+(parentUnlocked?'add':'parentadd')+'">'+(parentUnlocked?'➕ 영상 추가':'🔓 부모 모드로 영상 추가')+'</button></div>';
+  } else {
+    vlist='<div class="video-grid">'+vids.map(function(v,i){ return videoCardHTML(v,i,unlocked,done,vids); }).join('')+'</div>';
+  }
+  main.innerHTML='<section class="panel" style="--acc:#0284c7;--tint:#e0f2fe">'+
+    '<div class="hero">'+
+      '<div class="hero-left"><div class="hero-emoji" aria-hidden="true">'+(unlocked?(done?'✅':'🎬'):'📺')+'</div>'+
+        '<div><h1 class="hero-title">'+esc(state.settings.kidName)+'의 영상 보기'+(unlocked&&!done?' <b>열림!</b>':'')+'</h1>'+
+        '<p class="hero-sub">'+esc(heroSub)+'</p>'+
+        '<span class="cd-chip" id="videoStateChip">'+heroChip+'</span></div></div>'+
+      '<div class="ring" style="background:conic-gradient(#0284c7 '+(pct*3.6)+'deg, rgba(29,36,51,.08) '+(pct*3.6)+'deg)" aria-label="루틴 완료 '+rc.done+'/'+rc.total+'">'+
+        '<div class="ring-in"><b>'+pct+'%</b><span>'+rc.done+'/'+rc.total+'</span></div></div>'+
+    '</div>'+
+    '<div class="panel-grid">'+
+      '<div class="col-main">'+
+        '<section class="card"><div class="card-head"><h2>📺 교육 영상 목록</h2><span class="pill">'+vids.length+'개</span></div>'+
+          vlist+
+          '<p class="note">영상은 엄마가 고른 것만 보여요. 유튜브 추천 영상으로 넘어가지 않게 앱 안에서 재생돼요.</p>'+
+        '</section>'+
+        '<section class="card" id="cardVideosHelp"><div class="card-head"><h2>💡 어떤 영상을 담아요?</h2></div>'+
+          '<p class="note">교육적인 영상만 골라 담아 주세요. 유튜브 링크만 붙여 넣으면 제목은 자동으로 가져오고, 기기끼리 <b>📤 내보내기 → 📥 가져오기</b>로 목록을 그대로 옮길 수 있어요.</p>'+
+        '</section>'+
+      '</div>'+
+      '<aside class="col-side">'+
+        '<section class="card'+rewardCardClass()+'" id="cardReward">'+rewardCardHTML()+'</section>'+
+        parentCardHTML()+
+        '<section class="card"><div class="card-head"><h2>👀 오늘 영상 상태</h2></div>'+
+          '<p class="note">'+(parentUnlocked?'🔓 <b>부모 모드</b>가 켜져 있어서 루틴을 다 끝내지 않아도 미리보기·테스트 재생이 돼요.':
+            (unlocked?(done?'✅ 오늘의 영상 1개를 봤어요. 내일 또 볼 수 있어요.':'🎬 오늘의 영상 1개가 열렸어요!'):('🔒 아직 <b>'+left+'개</b> 남았어요! 보상 조건: '+cond)))+'</p></section>'+
+      '</aside>'+
+    '</div></section>';
+}
+function openVideoGate(reason){
+  var rc=videoRewardCondition(),left=Math.max(0,rc.total-rc.done);
+  var msg=reason==='done'?'오늘의 영상은 이미 봤어요!<br>내일 또 볼 수 있어요 🎬':'먼저 오늘 루틴을 다 끝내자!<br>아직 <b>'+left+'개</b> 남았어요.';
+  openSheet('<div class="sheet-head"><h2>'+(reason==='done'?'✅ 오늘 영상 완료':'🔒 아직 영상을 볼 수 없어요')+'</h2><button class="x" data-close aria-label="닫기">✕</button></div>'+
+    '<p class="sheet-desc" style="text-align:center;font-size:1rem;margin-top:12px">'+msg+'</p>'+
+    '<div class="sheet-actions" style="justify-content:center"><button class="btn ghost" data-close>알겠어요</button>'+
+    (reason!=='done'?'<button class="btn primary" id="goRoutine">📋 루틴 하러 가기</button>':'')+'</div>');
+  var go=document.getElementById('goRoutine');
+  if(go) go.addEventListener('click',function(){ closeSheet(); state.ui.tab=''; save(); renderTabs(); renderPanel(); });
+}
+function openVideoPlayer(v,preview){
+  var wasNew=false;
+  if(!preview&&!videoDoneToday()){
+    state.daily.videoDone=true; state.daily.videoId=v.id; state.daily.videoAt=Date.now(); wasNew=true; save();
+  }
+  openSheet('<div class="sheet-head"><h2>📺 '+esc(v.title)+'</h2><button class="x" data-close aria-label="닫기">✕</button></div>'+
+    '<div class="player-wrap"><iframe class="player-frame" src="'+ytEmbed(v.id)+'" title="'+esc(v.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
+    (preview?'<div class="vid-note">🔓 부모 미리보기 — 오늘 시청 기록은 차감되지 않아요.</div>':
+      '<div class="vid-note">🎬 오늘의 영상 1개를 시작했어요. 다 보면 아래 <b>다 봤어요</b>를 눌러 주세요!</div>')+
+    '<div class="sheet-actions"><button class="btn ghost" data-close>닫기</button>'+
+    (preview?'':'<button class="btn primary" id="vidFinished">✅ 다 봤어요!</button>')+'</div>',{wide:true});
+  var fin=document.getElementById('vidFinished');
+  if(fin) fin.addEventListener('click',function(){
+    closeSheet(); confetti(45); ding(true);
+    toast('오늘의 영상 1개 완료! 내일 또 봐요 🎬');
+    speak('오늘의 영상을 다 봤어요. 내일 또 만나요!');
+    refreshMain();
+  });
+  if(wasNew){ renderTabs(); renderVideoPanel(); }
+}
+function onVideoOpen(id){
+  var v=videoById(id); if(!v) return;
+  if(parentUnlocked){ openVideoPlayer(v,true); return; }
+  if(!videoRewardUnlocked()){ openVideoGate('locked'); return; }
+  if(videoDoneToday()){ openVideoGate('done'); return; }
+  openVideoPlayer(v,false);
+}
+var gateNext=null;
+function openParentGate(nextAction){
+  gateNext=nextAction||null;
+  var useMul=Math.random()<0.45;
+  var a,b,q,ans;
+  if(useMul){ a=3+Math.floor(Math.random()*7); b=3+Math.floor(Math.random()*7); q=a+' × '+b; ans=a*b; }
+  else { a=12+Math.floor(Math.random()*38); b=12+Math.floor(Math.random()*38); q=a+' + '+b; ans=a+b; }
+  openSheet('<div class="sheet-head"><h2>🔓 부모님 확인</h2><button class="x" data-close aria-label="닫기">✕</button></div>'+
+    '<p class="sheet-desc">원준이가 풀지 못하게 간단한 계산이 나와요.<br>정답을 맞히면 <b>이 화면을 켜 둔 동안</b> 부모 모드가 열려요.</p>'+
+    '<p style="font-size:1.5rem;font-weight:900;text-align:center;margin-top:14px">'+q+' = ?</p>'+
+    '<input id="gateAns" class="input" inputmode="numeric" type="number" placeholder="정답" autocomplete="off">'+
+    '<p class="form-err" id="gateErr"></p>'+
+    '<div class="sheet-actions"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="gateOk">확인</button></div>',{focus:true});
+  function check(){
+    var v=parseInt(String(document.getElementById('gateAns').value||'').replace(/[^\d]/g,''),10);
+    if(v===ans){
+      parentUnlocked=true; closeSheet(); refreshMain(); toast('부모 모드로 열었어요 🔓');
+      if(gateNext){ var fn=gateNext; gateNext=null; setTimeout(fn,150); }
+    } else {
+      var e=document.getElementById('gateErr'); if(e) e.textContent='정답이 아니에요. 다시 계산해 보세요!';
+      var inp=document.getElementById('gateAns'); if(inp){ inp.value=''; inp.focus(); }
+    }
+  }
+  document.getElementById('gateOk').addEventListener('click',check);
+  document.getElementById('gateAns').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); check(); } });
+}
+function fetchOEmbedTitle(id){
+  return new Promise(function(resolve,reject){
+    var done=false;
+    var timer=setTimeout(function(){ if(!done){ done=true; reject(new Error('timeout')); } },5000);
+    fetch('https://www.youtube.com/oembed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)+'&format=json',{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(j){ if(done) return; done=true; clearTimeout(timer); resolve(String(j.title||'').replace(/\s+/g,' ').trim().slice(0,80)); })
+      .catch(function(e){ if(done) return; done=true; clearTimeout(timer); reject(e); });
+  });
+}
+function openAddVideoModal(){
+  if(!parentUnlocked){ openParentGate(openAddVideoModal); return; }
+  var cats=VID_CATS.map(function(c){ return '<option value="'+c+'"'+(c==='기타'?' selected':'')+'>'+c+'</option>'; }).join('');
+  openSheet('<div class="sheet-head"><h2>➕ 교육 영상 추가</h2><button class="x" data-close aria-label="닫기">✕</button></div>'+
+    '<p class="sheet-desc">유튜브 링크를 붙여 넣으면 앱 안에서 안전하게 재생되는 카드로 담겨요. 제목을 비우면 유튜브 제목을 자동으로 가져와요.</p>'+
+    '<label class="field"><span>유튜브 링크 (필수)</span><input id="vidUrl" class="input" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off"></label>'+
+    '<label class="field"><span>제목 (선택)</span><input id="vidTitle" class="input" maxlength="80" placeholder="비워 두면 유튜브 제목을 자동으로 가져와요"></label>'+
+    '<div class="two"><label class="field"><span>카테고리 (선택)</span><select id="vidCat" class="input">'+cats+'</select></label>'+
+    '<label class="field"><span>메모 (선택)</span><input id="vidMemo" class="input" maxlength="40" placeholder="예) 10분짜리"></label></div>'+
+    '<p class="form-err" id="vidErr"></p>'+
+    '<div class="sheet-actions"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="vidAdd">➕ 추가하기</button></div>',{focus:true});
+  var btn=document.getElementById('vidAdd');
+  function fail(msg){ var e=document.getElementById('vidErr'); if(e) e.textContent=msg; }
+  function submit(){
+    var id=ytIdFromInput(document.getElementById('vidUrl').value);
+    if(!id){ fail('유튜브 링크를 다시 확인해 주세요. (youtube.com/watch?v=…, youtu.be/…, shorts/…, 11자리 ID)'); return; }
+    if(videoById(id)){ fail('이미 목록에 있는 영상이에요.'); return; }
+    var title=String(document.getElementById('vidTitle').value||'').replace(/\s+/g,' ').trim().slice(0,80);
+    var cat=document.getElementById('vidCat').value; if(VID_CATS.indexOf(cat)<0) cat='기타';
+    var memo=String(document.getElementById('vidMemo').value||'').replace(/\s+/g,' ').trim().slice(0,40);
+    function saveIt(t){
+      state.removedVideoIds=(state.removedVideoIds||[]).filter(function(x){ return x!==id; });
+      state.videos=(state.videos||[]).concat([{id:id,title:t||'유튜브 영상',cat:cat,memo:memo,at:Date.now()}]);
+      if(state.videos.length>200) state.videos=state.videos.slice(-200);
+      save(); closeSheet(); refreshMain(); toast('📺 영상을 추가했어요');
+    }
+    if(title){ saveIt(title); return; }
+    btn.disabled=true; btn.textContent='제목 불러오는 중…'; fail('');
+    fetchOEmbedTitle(id).then(function(t){ saveIt(t||'유튜브 영상'); }).catch(function(){ saveIt('유튜브 영상'); });
+  }
+  btn.addEventListener('click',submit);
+  document.getElementById('vidUrl').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); submit(); } });
+}
+function deleteVideo(id){
+  var v=videoById(id); if(!v) return;
+  askConfirm('이 영상을 지울까요?','「'+v.title+'」'+josa(v.title,'을','를')+' 목록에서 빼요.','지우기',function(){
+    state.videos=(state.videos||[]).filter(function(x){ return x.id!==id; });
+    if((state.removedVideoIds||[]).indexOf(id)<0) state.removedVideoIds=(state.removedVideoIds||[]).concat([id]);
+    save(); refreshMain(); toast('영상을 지웠어요');
+  });
+}
+function moveVideo(id,dir){
+  var list=allVideos().map(function(v){ return {id:v.id,title:v.title,cat:v.cat,memo:v.memo,at:v.at||0}; });
+  var idx=-1; for(var i=0;i<list.length;i++) if(list[i].id===id){ idx=i; break; }
+  if(idx<0) return;
+  var to=idx+(dir==='up'?-1:1);
+  if(to<0||to>=list.length) return;
+  var t=list[idx]; list[idx]=list[to]; list[to]=t;
+  state.videos=list;
+  (DEFAULT_VIDEOS||[]).forEach(function(v){
+    var did=ytIdFromInput(String(v&&v.id||''))||ytIdFromInput(String(v&&v.url||''));
+    if(did&&(state.removedVideoIds||[]).indexOf(did)<0) state.removedVideoIds.push(did);
+  });
+  save(); refreshMain();
+}
+function resetTodayVideo(){
+  state.daily.videoDone=false; state.daily.videoId=''; state.daily.videoAt=0;
+  save(); refreshMain(); toast('오늘 영상 다시 볼 수 있게 했어요 🔄');
+}
+function b64encode(s){ return btoa(unescape(encodeURIComponent(s))); }
+function b64decode(s){ return decodeURIComponent(escape(atob(s))); }
+function exportVideoCode(){
+  var list=allVideos().map(function(v){ return {id:v.id,title:v.title,cat:v.cat,memo:v.memo}; });
+  return 'WONJUN-VIDEOS:'+b64encode(JSON.stringify(list));
+}
+function parseVideoCode(txt){
+  txt=String(txt||'').trim();
+  if(!txt) return [];
+  var body=txt;
+  if(body.indexOf('WONJUN-VIDEOS:')===0) body=body.slice('WONJUN-VIDEOS:'.length).trim();
+  var arr=null;
+  try{ arr=JSON.parse(b64decode(body)); }catch(e){
+    try{ arr=JSON.parse(body); }catch(e2){ arr=null; }
+  }
+  if(!Array.isArray(arr)) return [];
+  var out=[];
+  arr.forEach(function(x){
+    if(typeof x==='string'){
+      var id0=ytIdFromInput(x); if(id0) out.push({id:id0,title:'유튜브 영상',cat:'기타',memo:'',at:0});
+      return;
+    }
+    if(!x||typeof x!=='object') return;
+    var id=ytIdFromInput(String(x.id||''))||ytIdFromInput(String(x.url||''));
+    if(!id) return;
+    var sv=sanitizeVideo({id:id,title:x.title,cat:x.cat,memo:x.memo});
+    if(sv) out.push(sv);
+  });
+  return out;
+}
+function importVideoCode(txt){
+  var list=parseVideoCode(txt);
+  if(!list.length) return -1;
+  var have={}; allVideos().forEach(function(v){ have[v.id]=1; });
+  var added=0;
+  list.forEach(function(v){
+    if(have[v.id]) return;
+    have[v.id]=1;
+    state.removedVideoIds=(state.removedVideoIds||[]).filter(function(x){ return x!==v.id; });
+    state.videos=(state.videos||[]).concat([{id:v.id,title:v.title,cat:v.cat,memo:v.memo,at:Date.now()}]);
+    added++;
+  });
+  if(added>0){ if(state.videos.length>200) state.videos=state.videos.slice(-200); save(); refreshMain(); }
+  return added;
+}
+function openVideoTransfer(mode){
+  if(!parentUnlocked){ openParentGate(function(){ openVideoTransfer(mode); }); return; }
+  var code=exportVideoCode();
+  var count=allVideos().length;
+  openSheet('<div class="sheet-head"><h2>📤📥 기기끼리 영상 목록 옮기기</h2><button class="x" data-close aria-label="닫기">✕</button></div>'+
+    '<p class="sheet-desc">폰에서 고른 영상 목록을 아이패드·안드로이드로 그대로 옮겨요. 아래 <b>내보내기 코드</b>를 복사해 다른 기기의 <b>가져오기</b> 칸에 붙여 넣으면 돼요.</p>'+
+    '<div class="sec" style="margin-top:12px"><h3>📤 내보내기 ('+count+'개)</h3>'+
+      '<textarea class="input code-area" id="expCode" readonly>'+esc(code)+'</textarea>'+
+      '<div class="sheet-actions" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost" id="expCopy">📋 코드 복사</button></div></div>'+
+    '<div class="sec"><h3>📥 가져오기</h3>'+
+      '<textarea class="input code-area" id="impCode" placeholder="다른 기기에서 복사한 WONJUN-VIDEOS:… 코드를 여기에 붙여 넣으세요"></textarea>'+
+      '<p class="form-err" id="impErr"></p>'+
+      '<div class="sheet-actions" style="justify-content:flex-start;margin-top:8px"><button class="btn primary" id="impGo">📥 가져오기</button></div>'+
+      '<p class="hint">이미 있는 영상은 건너뛰고, 새로운 영상만 목록에 더해요.</p></div>');
+  var cp=document.getElementById('expCopy');
+  if(cp) cp.addEventListener('click',function(){
+    var ta=document.getElementById('expCode');
+    function ok(){ toast('📋 코드를 복사했어요. 다른 기기에 붙여 넣어 주세요!'); }
+    function fallback(){ try{ ta.focus(); ta.select(); document.execCommand('copy'); ok(); }catch(e){ toast('길게 눌러 전체 선택 후 복사해 주세요'); } }
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(ok,fallback);
+    else fallback();
+  });
+  var go=document.getElementById('impGo');
+  if(go) go.addEventListener('click',function(){
+    var txt=document.getElementById('impCode').value;
+    var n=importVideoCode(txt);
+    var err=document.getElementById('impErr');
+    if(n<0){ if(err) err.textContent='코드를 읽을 수 없어요. 전체 코드를 복사했는지 확인해 주세요.'; return; }
+    closeSheet();
+    toast(n>0?('📥 영상 '+n+'개를 가져왔어요'):'이미 모두 있는 영상이에요');
+  });
+  if(mode==='import'){ setTimeout(function(){ var i=document.getElementById('impCode'); if(i) i.focus(); },120); }
+}
+function announceVideoReward(){
+  confetti(80); ding(true);
+  toast('🎬 오늘 루틴 완료! 영상 1개를 볼 수 있어요!');
+  var nm=state.settings.kidName;
+  speak('우와'+(nm==='우리아이'?'':', '+nm+'야')+'! 오늘 루틴을 다 끝냈어요! 이제 영상 1개를 볼 수 있어요!');
 }
 
 /* ---------- 토스트·축하 ---------- */
@@ -1373,6 +1973,7 @@ function celebrate(kind){
 function toggleItem(btn){
   var kind=btn.dataset.kind,id=btn.dataset.id,key=kind+':'+id;
   if(!state.daily.checks) state.daily.checks={};
+  var wasUnlocked=videoRewardUnlocked();
   var wasOn=!!state.daily.checks[key];
   if(wasOn) delete state.daily.checks[key];
   else state.daily.checks[key]=1;
@@ -1389,13 +1990,14 @@ function toggleItem(btn){
   if(!wasOn){
     var afterUn=unlockedCount();
     if(afterUn>beforeUn){
-      var c=POKES[afterUn-1];
+      var c=NB_CHARS[afterUn-1];
       confetti(50);
-      toast('오늘의 포켓몬 '+c.e+' '+c.n+josa(c.n,'을','를')+' 도감에 등록했어요!');
+      toast('오늘의 넘버블럭스 '+c.name+josa(c.ko,'을','를')+' 도감에 등록했어요!');
       var nm2=state.settings.kidName;
-      speak(c.n+josa(c.n,'을','를')+' 만났어요! 축하해요'+(nm2==='우리아이'?'':', '+nm2+'야')+'! 내일 또 만나요.');
+      speak(c.ko+josa(c.ko,'을','를')+' 만났어요! 축하해요'+(nm2==='우리아이'?'':', '+nm2+'야')+'! 내일 또 만나요.');
     }
     else if(isComplete(kind)) celebrate(kind);
+    if(!wasUnlocked&&videoRewardUnlocked()) announceVideoReward();
   }
 }
 
@@ -1442,9 +2044,9 @@ function openNameEditor(){
   input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); commit(); } });
 }
 function openWelcome(){
-  openSheet('<div style="text-align:center;padding:4px 2px 0"><div style="display:grid;place-items:center;margin-bottom:2px">'+ballSVG(52)+'</div>'+
-    '<h2 style="font-size:1.28rem;margin-top:8px;font-weight:900">포켓몬 루틴 대시보드</h2>'+
-    '<p class="sheet-desc" style="margin-top:8px">아침·저녁 루틴을 하나씩 체크하면 몬스터볼이 열리고 별이 쌓여요.<br>오늘 별을 충분히 모으면 하루에 한 마리씩 포켓몬이 찾아와요(도감 100마리).</p></div>'+
+  openSheet('<div style="text-align:center;padding:4px 2px 0"><div style="display:grid;place-items:center;margin-bottom:2px">'+nbMarkSVG(58)+'</div>'+
+    '<h2 style="font-size:1.28rem;margin-top:8px;font-weight:900">넘버블럭스 루틴 대시보드</h2>'+
+    '<p class="sheet-desc" style="margin-top:8px">아침·저녁 루틴을 하나씩 체크하면 블록이 열리고 별이 쌓여요.<br>오늘 별을 충분히 모으면 하루에 한 명씩 넘버블럭스 친구가 찾아와요(1~100 도감).<br>오늘 루틴을 다 끝내면 교육 영상 1개를 볼 수 있어요!</p></div>'+
     '<input id="welcomeName" class="input" maxlength="12" placeholder="우리아이 (그대로 써도 좋아요)">'+
     '<div class="sheet-actions" style="justify-content:center"><button class="btn ghost" id="welcomeSkip">그냥 시작</button><button class="btn primary" id="welcomeOk">시작하기</button></div>'+
     '<p class="hint" style="text-align:center">체크·별·이름은 <b>이 기기에만</b> 저장돼요.<br>링크를 받은 친구마다 각자 따로 저장됩니다.<br>위쪽 <b>⚙️ 설정·수정</b>에서 우리 아이에 맞게 바꿔 쓰세요.</p>',{focus:true,locked:true});
@@ -1460,26 +2062,27 @@ function openWelcome(){
   input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); start(input.value); } });
 }
 
-/* ---------- 포켓몬 도감 ---------- */
+/* ---------- 넘버블럭스 도감 ---------- */
 function openDex(){
   var un=unlockedCount(),goal=dexDayGoal(),dayTotal=dexDayTotal();
-  var grid=POKES.map(function(c,i){
+  var grid=NB_CHARS.map(function(c,i){
     var on=i<un;
     return '<div class="dex-cell '+(on?'on':'locked')+(i===un-1?' just':'')+'">'+
       '<span class="dnum">'+dexNo(i)+'</span>'+
-      (on?'':'<span class="lock">'+ballSVG(14)+'</span>')+
+      (on?'':'<span class="lock" aria-hidden="true">🔒</span>')+
       '<div class="em">'+friendArt(c)+'</div>'+
-      '<div class="nm">'+(on?esc(c.n):'???')+'</div>'+
-      '<div class="ty">'+(on?esc(c.ty):'미발견')+'</div></div>';
+      '<div class="nm">'+(on?esc(c.name):'???')+'</div>'+
+      '<div class="ty">'+(on?esc(c.en):'미발견')+'</div></div>';
   }).join('');
-  var tail='오늘 별 <b>'+Math.max(0,goal-todayCount())+'개</b>가 더 쌓이면 '+(un<POKES.length?('<b>'+esc(POKES[un].n)+'</b>'+josa(POKES[un].n,'을','를')):'새 포켓몬을')+' 만나요.';
-  if(dexUnlockedToday()) tail='오늘의 포켓몬을 만났으니 내일까지는 새 포켓몬이 오지 않아요. 내일 또 만나요 ✨';
-  if(un>=POKES.length) tail='도감 100마리를 모두 채웠어요! 정말 대단해요 🎉';
-  openSheet('<div class="dex dex-modal">'+deckTopHTML(un,POKES.length,true)+
+  var nx=un<NB_CHARS.length?NB_CHARS[un]:null;
+  var tail='오늘 별 <b>'+Math.max(0,goal-todayCount())+'개</b>가 더 쌓이면 '+(nx?('<b>'+esc(nx.name)+'</b>'+josa(nx.ko,'을','를')):'새 친구를')+' 만나요.';
+  if(dexUnlockedToday()) tail='오늘의 넘버블럭스를 만났으니 내일까지는 새 친구가 오지 않아요. 내일 또 만나요 ✨';
+  if(un>=NB_CHARS.length) tail='도감 100명을 모두 채웠어요! 정말 대단해요 🎉';
+  openSheet('<div class="dex dex-modal">'+deckTopHTML(un,NB_CHARS.length,true)+
     '<div class="dex-body">'+
-    '<p class="sheet-desc">하루에 <b>1마리</b>씩 새 포켓몬이 찾아와요. 오늘 루틴 <b>'+dayTotal+'개</b> 중 별 <b>'+goal+'개</b>(70%)를 모으면 오늘의 포켓몬이 도감에 등록돼요. 지금까지 <b>'+un+'마리</b>를 만났어요.</p>'+
+    '<p class="sheet-desc">하루에 <b>1명</b>씩 새 넘버블럭스 친구가 찾아와요. 오늘 루틴 <b>'+dayTotal+'개</b> 중 별 <b>'+goal+'개</b>(70%)를 모으면 오늘의 친구가 도감에 등록돼요. 지금까지 <b>'+un+'명</b>을 만났어요.</p>'+
     '<div class="dex-grid">'+grid+'</div>'+
-    '<p class="hint dex-modal-note">'+tail+'<br>그림은 PokeAPI 공식 아트워크를 불러와요(인터넷이 없으면 이모지로 보여요).</p>'+
+    '<p class="hint dex-modal-note">'+tail+'<br>그림은 1~100 숫자에 맞춰 직접 그린 넘버블럭스 블록 캐릭터예요(인터넷 없이도 보여요).</p>'+
     '</div></div>',{wide:true,bare:true});
 }
 
@@ -1635,6 +2238,8 @@ function pruneChecks(kind){
 }
 function openSettings(focus){
   var k=currentTab();
+  if(KINDS.indexOf(k)<0) k=isWeekend()?WEEKEND[0]:WEEKDAY[0];
+  var rewardMode=state.settings.rewardMode==='evening'?'evening':'all';
   var modeCur=state.ui.weekend===null?'auto':(state.ui.weekend?'weekend':'weekday');
   var prepRows=PREP_DAYS.map(function(d){
     var list=(state.settings.prep&&state.settings.prep[d[0]])||[];
@@ -1643,12 +2248,13 @@ function openSettings(focus){
   }).join('');
   var html=
   '<div class="sheet-head"><h2>⚙️ 설정·수정</h2><button class="x" data-close aria-label="닫기">✕</button></div>'+
-  '<p class="sheet-desc">원준이 루틴을 여기에서 고쳐요. 아이 이름 · 아침·저녁 루틴 · 준비물 · 보상·적립금 · 시간 · 날씨 지역을 바꾸면 바로 저장돼요.</p>'+
+  '<p class="sheet-desc">원준이 루틴을 여기에서 고쳐요. 아이 이름 · 아침·저녁 루틴 · 준비물 · 영상 보상 · 시간 · 날씨 지역을 바꾸면 바로 저장돼요.</p>'+
   '<div class="qj" id="qj">'+
     '<button data-jump="sec-name">✏️ 아이 이름</button>'+
     '<button data-jump="sec-routine">🧩 아침·저녁 루틴</button>'+
     '<button data-jump="sec-prep">🎒 준비물</button>'+
-    '<button data-jump="sec-reward">🎁 보상</button>'+
+    '<button data-jump="sec-reward">🎬 영상 보상</button>'+
+    '<button data-jump="sec-bank">🏦 적립금 보관함</button>'+
   '</div>'+
   '<div class="sec" id="sec-name" style="border-top:0;margin-top:14px;padding-top:0">'+
     '<h3>✏️ 아이 이름</h3>'+
@@ -1662,12 +2268,22 @@ function openSettings(focus){
   '<div class="sec" id="sec-prep"><h3>🎒 요일별 준비물 (월~금)</h3>'+
     '<p class="hint">받는 부모님이 각자 유치원·어린이집 준비물로 바꿔 쓰세요. 평일 오늘 요일의 준비물이 대시보드에 카드로 나와요.</p>'+
     prepRows+'</div>'+
-  '<div class="sec" id="sec-reward"><h3>🎁 보상·적립금</h3>'+
+  '<div class="sec" id="sec-reward"><h3>🎬 영상 보상</h3>'+
+    '<p class="hint">오늘 루틴을 어디까지 끝내면 <b>영상 1개 보기</b>가 열릴지 골라요. 기본은 오늘 루틴 전체 완료예요.</p>'+
+    '<div class="seg" id="rewardSeg">'+
+      '<button data-rm="all" class="seg-btn'+(rewardMode!=='evening'?' on':'')+'">오늘 전체 완료</button>'+
+      '<button data-rm="evening" class="seg-btn'+(rewardMode==='evening'?' on':'')+'">저녁 루틴만 완료</button>'+
+    '</div>'+
+    '<div class="bank-row"><span>👀 오늘 영상 상태</span><b>'+(videoDoneToday()?'✅ 오늘 영상 1개 완료':(videoRewardUnlocked()?'🎬 영상 1개 볼 수 있어요':'🔒 아직 잠김'))+'</b></div>'+
+    '<button class="btn ghost" id="setResetVideo" style="margin-top:10px">🔄 오늘 영상 다시 보기 허용</button>'+
+    '<p class="hint">영상은 <b>📺 영상</b> 탭에서 엄마가 고른 것만 보여요. 영상 추가·삭제·기기 간 옮기기는 📺 영상 탭의 <b>부모님 관리</b>에서 해요. 하루 1개 기본이고, 다시 보기는 여기서 풀어 줄 수 있어요.</p></div>'+
+  '<div class="sec" id="sec-bank"><h3>🏦 지난 적립금 보관함</h3>'+
+    '<p class="hint">예전 <b>별 20개 → 3,000원 적립</b> 기록은 지우지 않고 그대로 보관해요. 메인 보상 화면은 이제 <b>영상 1개 보기</b>로 바뀌었어요.</p>'+
     '<label class="field"><span>보상 이름</span><input id="setRewardName" class="input" maxlength="40" value="'+esc(state.settings.rewardName)+'"></label>'+
     '<label class="field"><span>목표 별 개수</span><input id="setRewardGoal" class="input" type="number" inputmode="numeric" min="1" max="200" value="'+state.settings.rewardGoal+'"></label>'+
     '<label class="field"><span>한 번에 적립할 금액(원)</span><input id="setRewardAmount" class="input" type="number" inputmode="numeric" min="100" max="1000000" step="100" value="'+state.settings.rewardAmount+'"></label>'+
     '<div class="bank-row"><span>🏦 모아 둔 적립금</span><b>'+won(state.rewards.bank)+'원</b></div>'+
-    '<p class="hint">목표만큼 별을 모으면 보상 카드에 버튼이 생겨요. 받은 상은 적립금으로 쌓이고, 나중에 모아서 쓸 수 있어요. 결제·주문은 되지 않고 기록만 남아요.</p>'+
+    '<p class="hint">모아 둔 적립금을 확인하고 쓴 내역을 남길 수 있어요. 결제·주문은 되지 않고 기록만 남아요.</p>'+
     '<button class="btn ghost" id="setOpenBank" style="margin-top:10px">🏦 적립금 쓰기·내역 보기</button></div>'+
   '<div class="sec"><h3>⏰ 아침·저녁 시간</h3><div class="two">'+
     '<label class="field"><span>아침 루틴 시작</span><input id="setStart" class="input" type="time" value="'+esc(state.settings.startTime)+'"></label>'+
@@ -1683,9 +2299,9 @@ function openSettings(focus){
   '<div class="sec"><h3>🌤️ 날씨 지역</h3>'+
     '<select id="setRegion" class="input">'+CITIES.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===findCity(state.settings.region)[0]?' selected':'')+'>'+c[0]+'</option>';}).join('')+'</select>'+
     '<p class="hint">날씨는 Open-Meteo에서 무료로 받아 와요.</p></div>'+
-  '<div class="sec"><h3>🔔 소리</h3><label class="check"><input type="checkbox" id="setSound"'+(state.settings.sound?' checked':'')+'> 몬스터볼 소리·칭찬 목소리</label></div>'+
+  '<div class="sec"><h3>🔔 소리</h3><label class="check"><input type="checkbox" id="setSound"'+(state.settings.sound?' checked':'')+'> 블록 체크 소리·칭찬 목소리</label></div>'+
   '<div class="sec"><h3>💾 저장·기록</h3>'+
-    '<p class="hint">체크·별·도감·적립금은 이 브라우저(기기)에만 저장돼요. 기기마다 따로 저장되니 폰·태블릿 기록이 섞이지 않아요.</p>'+
+    '<p class="hint">체크·별·넘버블럭스 도감·영상 목록은 이 브라우저(기기)에만 저장돼요. 기기마다 따로 저장되니 폰·태블릿 기록이 섞이지 않아요. 영상 목록은 영상 탭의 내보내기·가져오기로 옮길 수 있어요.</p>'+
     '<button class="btn danger" id="resetData" style="margin-top:10px">별·도감·기록 모두 지우기</button></div>'+
   '<div class="sec"><p class="hint">원준이의 매일 루틴 v'+APPVER+' · 아이 루틴 대시보드 v1.2.0 기반 맞춤판 · GitHub Pages에서 무료로 열려요</p></div>';
   openSheet(html,{wide:true});
@@ -1731,6 +2347,21 @@ function bindSettings(kind){
     }
     save(); updateNumbers();
   });
+  [].forEach.call(document.querySelectorAll('#rewardSeg .seg-btn'),function(b){
+    b.addEventListener('click',function(){
+      state.settings.rewardMode=(b.dataset.rm==='evening')?'evening':'all';
+      save();
+      [].forEach.call(document.querySelectorAll('#rewardSeg .seg-btn'),function(x){ x.classList.toggle('on',x===b); });
+      refreshMain();
+      toast(state.settings.rewardMode==='evening'?'저녁 루틴만 끝내면 영상 1개를 볼 수 있어요':'오늘 루틴 전체를 끝내면 영상 1개를 볼 수 있어요');
+    });
+  });
+  var rv=q('setResetVideo');
+  if(rv) rv.addEventListener('click',function(){
+    resetTodayVideo();
+    var br=document.querySelector('#sec-reward .bank-row b');
+    if(br) br.textContent=videoRewardUnlocked()?'🎬 영상 1개 볼 수 있어요':'🔒 아직 잠김';
+  });
   q('setOpenBank').addEventListener('click',function(){ openBank(); });
   q('setStart').addEventListener('change',function(){ if(validTime(this.value)){ state.settings.startTime=this.value; save(); updateClock(); } });
   q('setDepart').addEventListener('change',function(){ if(validTime(this.value)){ state.settings.departTime=this.value; save(); updateClock(); } });
@@ -1768,8 +2399,8 @@ function bindSettings(kind){
     },{primary:true});
   });
   q('resetData').addEventListener('click',function(){
-    askConfirm('기록을 모두 지울까요?','별·도장·도감·보상·적립금 기록이 모두 사라져요. 이름과 루틴 설정은 그대로 남아요.','지우기',function(){
-      state.daily={date:dateKey(),checks:{},praised:{}};
+    askConfirm('기록을 모두 지울까요?','별·도장·넘버블럭스 도감·영상 시청 기록·적립금 기록이 모두 사라져요. 이름과 루틴 설정, 영상 목록은 그대로 남아요.','지우기',function(){
+      state.daily={date:dateKey(),checks:{},praised:{},videoDone:false,videoId:'',videoAt:0};
       state.history={}; state.rewards={base:0,bank:0,ledger:[]}; state.dex={seen:0,lastUnlockDate:''};
       save(); closeSheet(); refreshMain(); toast('기록을 지웠어요');
     });
@@ -1864,7 +2495,7 @@ function ensureDay(silent){
   var n=todayCount();
   if(n>0&&state.daily.date) state.history[state.daily.date]=n;
   trimHistory();
-  state.daily={date:k,checks:{},praised:{}};
+  state.daily={date:k,checks:{},praised:{},videoDone:false,videoId:'',videoAt:0};
   save();
   if(!silent){ renderTabs(); renderPanel(); toast('새로운 하루예요! 🌞'); }
   return true;
@@ -1874,6 +2505,24 @@ function ensureDay(silent){
 function onMainClick(e){
   var item=e.target.closest('.item');
   if(item){ toggleItem(item); return; }
+  var vopen=e.target.closest('[data-vid]');
+  if(vopen){ onVideoOpen(vopen.dataset.vid); return; }
+  var vdel=e.target.closest('[data-vdel]');
+  if(vdel){ deleteVideo(vdel.dataset.vdel); return; }
+  var vmv=e.target.closest('[data-vmove]');
+  if(vmv){ moveVideo(vmv.dataset.id,vmv.dataset.vmove); return; }
+  var vact=e.target.closest('[data-vact]');
+  if(vact){
+    var va=vact.dataset.vact;
+    if(va==='parent'){ openParentGate(); }
+    else if(va==='parentadd'){ openParentGate(openAddVideoModal); }
+    else if(va==='add') openAddVideoModal();
+    else if(va==='export') openVideoTransfer('export');
+    else if(va==='import') openVideoTransfer('import');
+    else if(va==='resetToday') resetTodayVideo();
+    else if(va==='lock'){ parentUnlocked=false; refreshMain(); toast('부모 모드를 잠갔어요 🔒'); }
+    return;
+  }
   var act=e.target.closest('[data-act]');
   if(!act) return;
   var a=act.dataset.act;
@@ -1883,12 +2532,17 @@ function onMainClick(e){
   else if(a==='weather'){ weatherState='idle'; refreshWeather(true); }
   else if(a==='praise') speak(praiseOfDay());
   else if(a==='prep') openSettings('prep');
+  else if(a==='goVideo'){ state.ui.tab='video'; save(); renderTabs(); renderPanel(); window.scrollTo(0,0); }
 }
 function onTabClick(e){
   var t=e.target.closest('.tab');
-  if(t){ state.ui.tab=t.dataset.tab; save(); renderTabs(); renderPanel(); return; }
+  if(t){
+    if(t.dataset.tab!=='video') parentUnlocked=false;
+    state.ui.tab=t.dataset.tab; save(); renderTabs(); renderPanel(); return;
+  }
   var m=e.target.closest('#modeChip');
   if(m){
+    parentUnlocked=false;
     state.ui.weekend=!isWeekend();
     state.ui.tab='';
     save(); renderTabs(); renderPanel();
@@ -1935,6 +2589,8 @@ function init(){
 }
 window.__kids={state:function(){return state;},key:KEY,version:APPVER,appVersion:APPVER,total:totalStamps,unlocked:unlockedCount,
   dex:function(){return {seen:dexSeen(),lastUnlockDate:state.dex.lastUnlockDate,goal:dexDayGoal(),dayTotal:dexDayTotal(),today:todayCount(),unlockedToday:dexUnlockedToday()};},
+  video:function(){return {unlocked:videoRewardUnlocked(),done:videoDoneToday(),cond:videoRewardCondition(),count:allVideos().length,parentUnlocked:parentUnlocked};},
+  allVideos:allVideos,ytIdFromInput:ytIdFromInput,nbSVG:nbSVG,
   syncDex:syncDex};
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
 else init();
