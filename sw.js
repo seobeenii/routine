@@ -1,7 +1,7 @@
 /* 원준이의 매일 루틴 — 오프라인에서도 열리게 하는 아주 가벼운 서비스워커.
    화면(index.html)은 항상 네트워크를 먼저 확인해 늘 최신 버전이 뜨고,
    인터넷이 없을 때만 마지막으로 저장해 둔 화면을 보여 줍니다. */
-var CACHE = 'wonjun-routine-v2-2-1';
+var CACHE = 'wonjun-routine-v2-3-0';
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
