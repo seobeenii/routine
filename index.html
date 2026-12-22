@@ -296,7 +296,7 @@ main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:10px clamp(12px,2.
 .dex-cell .nm{font-size:.78rem;font-weight:900;margin-top:6px;word-break:keep-all;line-height:1.25}
 .dex-cell .ty{font-size:.62rem;font-weight:800;color:var(--soft);margin-top:2px;word-break:keep-all}
 .dex-cell.locked{background:#eef2f8}
-.dex-cell.locked .em img{filter:brightness(0) opacity(.22)}
+.dex-cell.locked .em img{filter:none}
 .dex-cell.locked .em .pk-emo{filter:brightness(0) opacity(.3)}
 .dex-cell.locked .nm{color:#aeb8c8}
 .dex-cell.locked .ty{color:#bcc5d3}
@@ -521,13 +521,13 @@ textarea.input{min-height:60px;resize:vertical;line-height:1.55;font-size:.9rem;
 .nb-dots i{width:8px;height:8px;border-radius:3px;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
 .dex-count{background:rgba(29,36,51,.34)}
 .dc .nb-wrap{position:absolute;left:3px;right:3px;top:7px;bottom:2px}
-.dc.locked .nb-wrap{filter:brightness(0) opacity(.22)}
+.dc.locked .nb-wrap{filter:saturate(.55) brightness(1.04) opacity(.55)}
 .dc-lock{font-size:.68rem;line-height:1;right:2px;bottom:2px;opacity:.85}
 .hero-emoji .nb-wrap{position:absolute;inset:4px}
 .dex-cell .em{height:82px;margin-top:10px}
 .dex-cell .em .nb-wrap{position:absolute;inset:0}
 .dex-cell .nm{font-size:.72rem;line-height:1.2}
-.dex-cell.locked .nb-wrap{filter:brightness(0) opacity(.18)}
+.dex-cell.locked .nb-wrap{filter:saturate(.55) brightness(1.04) opacity(.52)}
 .tab-video.on{background:linear-gradient(120deg,#38bdf8,#0284c7);border-color:#0284c7;box-shadow:0 8px 18px rgba(2,132,199,.28)}
 
 /* ===== 영상 탭 ===== */
